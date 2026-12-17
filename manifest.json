@@ -1,27 +1,25 @@
-
 {
-  "id": "./",
-  "name": "Krikverse - Cricket Live",
-  "short_name": "Krikverse",
-  "description": "Live Cricket Scores, Matches and Updates",
-  "start_url": "./",
+  "name": "KrikVerse App",
+  "short_name": "KrikVerse",
+  "description": "Local Cricket Live Scores, Tournaments & Broadcast Companion",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#071426",
-  "theme_color": "#071426",
+  "background_color": "#06110e",
+  "theme_color": "#052e23",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-512.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
