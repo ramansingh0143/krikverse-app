@@ -787,7 +787,7 @@
     let sr = {
       teamA:'Team A', teamB:'Team B', battingTeam:'Team A',
       maxOvers:10, runs:0, wickets:0, overs:0, balls:0,
-      innings:1, target:null,
+      innings:1, target:null, innings1:null,
       striker:'Player A', nonStriker:'Player B', bowler:'Bowler 1',
       recent:[]
     };
@@ -871,6 +871,50 @@
       }).catch(e => alert('Delete failed: ' + e.message));
     }
 
+    // Read both 1st and 2nd innings scores for live & completed matches
+    function getInningsScores(m, l) {
+      const a = m.teamA || 'Team A';
+      const b = m.teamB || 'Team B';
+      const curBat = l.battingTeam || a;
+      const curScore = `${l.runs || 0}/${l.wickets || 0}`;
+      const curOvers = `${l.overs || 0}.${l.balls || 0} ov`;
+
+      const inn1 = l.innings1 || l.firstInnings || l.inn1 || m.innings1 || null;
+      let scoreA = '-', oversA = '', scoreB = '-', oversB = '';
+
+      if (inn1 && (inn1.runs !== undefined || inn1.score !== undefined)) {
+        const i1Team = inn1.battingTeam || inn1.team || (curBat === a ? b : a);
+        const i1Score = inn1.score !== undefined
+          ? String(inn1.score)
+          : `${inn1.runs || 0}/${inn1.wickets || 0}`;
+        const i1Overs = inn1.overs !== undefined
+          ? `${inn1.overs}${inn1.balls !== undefined ? '.' + inn1.balls : ''} ov`
+          : '';
+
+        if (i1Team === a) {
+          scoreA = i1Score; oversA = i1Overs;
+          scoreB = curScore; oversB = curOvers;
+        } else {
+          scoreB = i1Score; oversB = i1Overs;
+          scoreA = curScore; oversA = curOvers;
+        }
+      } else if (l.innings === 2 && l.target) {
+        const firstRuns = Math.max(0, (parseInt(l.target, 10) || 1) - 1);
+        if (curBat === a) {
+          scoreA = curScore; oversA = curOvers;
+          scoreB = `${firstRuns}`; oversB = '1st Inn';
+        } else {
+          scoreB = curScore; oversB = curOvers;
+          scoreA = `${firstRuns}`; oversA = '1st Inn';
+        }
+      } else {
+        if (curBat === a) { scoreA = curScore; oversA = curOvers; }
+        else { scoreB = curScore; oversB = curOvers; }
+      }
+
+      return { a, b, curBat, scoreA, oversA, scoreB, oversB, inn1 };
+    }
+
     function drawMatches() {
       const box = document.getElementById('matchesList');
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
@@ -897,11 +941,14 @@
         const m = matches[id] || {};
         const l = live[id] || {};
         const isLive = (m.status || 'live').toLowerCase() === 'live';
-        const a = m.teamA || 'Team A', b = m.teamB || 'Team B';
-        const bat = l.battingTeam || a;
-        const sc = (l.runs || 0) + '/' + (l.wickets || 0);
-        const ov = (l.overs || 0) + '.' + (l.balls || 0);
+        const info = getInningsScores(m, l);
         const showDel = canDeleteMatch(m);
+
+        let note = m.tossText || (isLive ? 'Live ball-by-ball' : 'Completed');
+        if (l.innings === 2 && l.target) {
+          const need = Math.max(0, l.target - (l.runs || 0));
+          note = isLive ? `Target: ${l.target} • Need ${need} runs` : `Target: ${l.target} • Completed`;
+        }
 
         return `
           <article class="card ${isLive ? 'live-card' : ''}">
@@ -910,15 +957,15 @@
               <span class="tag ${isLive ? 'live' : 'done'}">${isLive ? '● LIVE' : 'FINAL'}</span>
             </div>
             <div class="team-line">
-              <div class="team-left"><div class="monogram">${code2(a)}</div><span class="team-title">${a}${bat === a ? '<span class="bat-star">★</span>' : ''}</span></div>
-              <div class="score-num">${bat === a ? sc : '-'}<div class="overs-txt">${bat === a ? ov + ' ov' : ''}</div></div>
+              <div class="team-left"><div class="monogram">${code2(info.a)}</div><span class="team-title">${info.a}${isLive && info.curBat === info.a ? '<span class="bat-star">★</span>' : ''}</span></div>
+              <div class="score-num">${info.scoreA}<div class="overs-txt">${info.oversA}</div></div>
             </div>
             <div class="team-line">
-              <div class="team-left"><div class="monogram">${code2(b)}</div><span class="team-title">${b}${bat === b ? '<span class="bat-star">★</span>' : ''}</span></div>
-              <div class="score-num">${bat === b ? sc : '-'}<div class="overs-txt">${bat === b ? ov + ' ov' : ''}</div></div>
+              <div class="team-left"><div class="monogram">${code2(info.b)}</div><span class="team-title">${info.b}${isLive && info.curBat === info.b ? '<span class="bat-star">★</span>' : ''}</span></div>
+              <div class="score-num">${info.scoreB}<div class="overs-txt">${info.oversB}</div></div>
             </div>
             <div class="card-foot">
-              <span class="note-line">${m.tossText || (isLive ? 'Live ball-by-ball' : 'Completed')}</span>
+              <span class="note-line">${note}</span>
               <div class="actions">
                 <button class="btn-s mint" onclick="openScorecard('${id}')" type="button">Scorecard</button>
                 <button class="btn-s" onclick="openScorer('${id}')" type="button">Score</button>
@@ -983,18 +1030,23 @@
     function openScorecard(id) {
       const m = matches[id] || {};
       const l = live[id] || {};
-      document.getElementById('scTitle').textContent = (m.teamA || 'Team A') + ' vs ' + (m.teamB || 'Team B');
-      document.getElementById('scBatTeam').textContent = (l.battingTeam || m.teamA || 'TEAM').toUpperCase();
-      document.getElementById('scScore').textContent = (l.runs || 0) + '/' + (l.wickets || 0);
-      document.getElementById('scOvers').textContent = (l.overs || 0) + '.' + (l.balls || 0) + ' / ' + (m.totalOvers || 10) + ' Overs';
+      const info = getInningsScores(m, l);
+
+      document.getElementById('scTitle').textContent = info.a + ' vs ' + info.b;
+      document.getElementById('scBatTeam').textContent = (info.curBat || 'TEAM').toUpperCase();
+      document.getElementById('scScore').textContent = `${l.runs || 0}/${l.wickets || 0}`;
+      document.getElementById('scOvers').textContent = `${l.overs || 0}.${l.balls || 0} / ${m.totalOvers || 10} Overs`;
       document.getElementById('scToss').textContent = m.tossText || '';
 
+      let chaseHtml = '';
       if (l.innings === 2 && l.target) {
         const need = Math.max(0, l.target - (l.runs || 0));
-        document.getElementById('scChase').textContent = `Target: ${l.target} • Need ${need} runs`;
-      } else {
-        document.getElementById('scChase').textContent = '';
+        chaseHtml = `Target: ${l.target} • Need ${need} runs`;
       }
+      if (info.scoreA !== '-' && info.scoreB !== '-') {
+        chaseHtml += (chaseHtml ? ' | ' : '') + `${info.a}: ${info.scoreA} • ${info.b}: ${info.scoreB}`;
+      }
+      document.getElementById('scChase').textContent = chaseHtml;
 
       document.getElementById('scCrease').innerHTML = `<strong>Striker:</strong> ${l.striker || 'Player A'}<br><strong>Non-Striker:</strong> ${l.nonStriker || 'Player B'}<br><strong>Bowler:</strong> ${l.bowler || 'Bowler 1'}`;
       document.getElementById('scBalls').innerHTML = (l.recent || []).map(b => `<span class="ball-chip ${b==='4'?'b4':b==='6'?'b6':(b==='W'||b==='OUT')?'bw':(b==='WD'||b==='NB')?'be':''}">${b}</span>`).join('');
@@ -1077,7 +1129,7 @@
       sr = {
         teamA:a, teamB:b, battingTeam:bat,
         maxOvers: parseInt(document.getElementById('qOvers').value, 10) || 10,
-        runs:0, wickets:0, overs:0, balls:0, innings:1, target:null,
+        runs:0, wickets:0, overs:0, balls:0, innings:1, target:null, innings1:null,
         striker: document.getElementById('qStriker').value.trim() || 'Player A',
         nonStriker: document.getElementById('qNonStriker').value.trim() || 'Player B',
         bowler: document.getElementById('qBowler').value.trim() || 'Bowler 1',
@@ -1098,7 +1150,7 @@
         battingTeam: l.battingTeam || m.teamA || 'Team A',
         maxOvers: m.totalOvers || 10,
         runs: l.runs || 0, wickets: l.wickets || 0, overs: l.overs || 0, balls: l.balls || 0,
-        innings: l.innings || 1, target: l.target || null,
+        innings: l.innings || 1, target: l.target || null, innings1: l.innings1 || null,
         striker: l.striker || 'Player A', nonStriker: l.nonStriker || 'Player B', bowler: l.bowler || 'Bowler 1',
         recent: Array.isArray(l.recent) ? l.recent.slice() : []
       };
@@ -1119,11 +1171,13 @@
     function pushScorer() {
       drawScorer();
       if (!srPrivate && srId && user) {
-        db.ref('live/' + srId).update({
+        const payload = {
           battingTeam: sr.battingTeam, runs: sr.runs, wickets: sr.wickets,
           overs: sr.overs, balls: sr.balls, innings: sr.innings, target: sr.target,
           striker: sr.striker, nonStriker: sr.nonStriker, bowler: sr.bowler, recent: sr.recent.slice(-12)
-        });
+        };
+        if (sr.innings1) payload.innings1 = sr.innings1;
+        db.ref('live/' + srId).update(payload);
       }
     }
 
@@ -1160,6 +1214,13 @@
     function switchInningsOrEnd() {
       if (sr.innings === 1 && confirm('Switch to 2nd Innings? (Cancel to mark Completed)')) {
         srHist.push(JSON.parse(JSON.stringify(sr)));
+        sr.innings1 = {
+          battingTeam: sr.battingTeam,
+          runs: sr.runs,
+          wickets: sr.wickets,
+          overs: sr.overs,
+          balls: sr.balls
+        };
         sr.target = sr.runs + 1;
         sr.innings = 2;
         sr.battingTeam = (sr.battingTeam === sr.teamA) ? sr.teamB : sr.teamA;
