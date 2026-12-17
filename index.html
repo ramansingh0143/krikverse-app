@@ -1316,7 +1316,7 @@
 
     auth.onAuthStateChanged(u => {
       user = u;
-      isSuperAdmin = Boolean(u && SUPER_ADMIN_UID && u.uid === SUPER_ADMIN_UID);
+      isSuperAdmin = Boolean(u && SUPER_ADMIN_UID && u.uid === gx74LCy8F6fAboY8jPKgQctd6RG3);
       document.getElementById('topAuthBtn').textContent = u ? 'Account' : 'Sign In';
       document.getElementById('accAuthBtn').textContent = u ? 'Sign Out' : 'Continue with Google';
       document.getElementById('accBadge').textContent = u ? (isSuperAdmin ? 'SUPER ADMIN' : 'SIGNED IN') : 'GUEST';
