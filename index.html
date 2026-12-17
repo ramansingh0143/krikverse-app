@@ -355,26 +355,73 @@
       </div>
     </section>
 
-    <!-- TAB 4: ACCOUNT & SUPER ADMIN -->
+    <!-- TAB 4: ACCOUNT, ORGANIZER HUB & SUPER ADMIN -->
     <section id="view-account" class="view">
-      <div class="card">
+      <!-- Google Account Profile Header -->
+      <div class="card" style="background:linear-gradient(145deg,#13233d,#0c1424); border-color:rgba(16,232,148,0.28);">
         <div class="card-head">
           <span>GOOGLE ACCOUNT</span>
           <span class="tag done" id="accBadge">GUEST</span>
         </div>
-        <div style="font-size:17px; font-weight:900; margin-bottom:4px;" id="accName">Not Signed In</div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:14px;" id="accEmail">Sign in with Google to manage official matches, teams, tournaments, and player profile.</div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div class="monogram" id="accAvatar" style="width:48px; height:48px; border-radius:14px; font-size:16px; background:linear-gradient(135deg,#10e894,#059669); color:#041d14;">KV</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:17px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="accName">Not Signed In</div>
+            <div style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="accEmail">Sign in with Google to unlock Organizer Tools</div>
+          </div>
+        </div>
+        <div id="accUidRow" style="display:none; font-size:10px; color:var(--mint); background:rgba(16,232,148,0.08); border:1px solid rgba(16,232,148,0.22); padding:7px 10px; border-radius:9px; margin-bottom:12px; word-break:break-all;"></div>
         <button class="btn-block mint" style="margin-top:0;" id="accAuthBtn" onclick="toggleAuth()" type="button">Continue with Google</button>
       </div>
 
-      <!-- SUPER ADMIN CONTROL CENTER -->
-      <div class="card" id="superAdminCard" style="display:none; border-color:rgba(251,191,36,0.4);">
+      <!-- Organizer Management Hub (Visible after Sign In) -->
+      <div id="orgHubWrap" style="display:none;">
+        <div style="margin:14px 2px 10px;">
+          <div style="font-size:14px; font-weight:900; color:var(--text);">Organizer Management</div>
+          <div style="font-size:11px; color:var(--muted);">Click any card below to manage your cricket data inside the app.</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button class="studio-tile" onclick="toggleOrgPanel('teams')" id="orgCardTeams" type="button">
+            <span class="ico">👥</span>
+            <strong>Manage Teams</strong>
+            <small>Create squads &amp; players</small>
+          </button>
+          <button class="studio-tile" onclick="toggleOrgPanel('tournaments')" id="orgCardTournaments" type="button">
+            <span class="ico">🏆</span>
+            <strong>My Tournaments</strong>
+            <small>Standings &amp; manage tours</small>
+          </button>
+          <button class="studio-tile" onclick="toggleOrgPanel('matches')" id="orgCardMatches" type="button">
+            <span class="ico">🏏</span>
+            <strong>My Matches</strong>
+            <small>Score, overlay &amp; delete</small>
+          </button>
+          <button class="studio-tile" onclick="toggleOrgPanel('fixtures')" id="orgCardFixtures" type="button">
+            <span class="ico">🎲</span>
+            <strong>Auto Fixture Draw</strong>
+            <small>Random tournament draw</small>
+          </button>
+        </div>
+
+        <!-- Inline Organizer Dynamic Panel -->
+        <div class="card" id="orgDynamicPanel" style="display:none; border-color:rgba(16,232,148,0.32);">
+          <div class="card-head" style="border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px;">
+            <strong id="orgPanelTitle" style="color:var(--mint); font-size:13px;">Section</strong>
+            <button class="btn-s" onclick="closeOrgPanel()" type="button">← Back</button>
+          </div>
+          <div id="orgPanelBody"></div>
+        </div>
+      </div>
+
+      <!-- Super Admin Control Center (Visible only for Super Admin UID) -->
+      <div class="card" id="superAdminCard" style="display:none; border-color:rgba(251,191,36,0.45); background:linear-gradient(155deg,#181a24,#0d1018);">
         <div class="card-head">
-          <span style="color:var(--gold);">🛡 SUPER ADMIN CONTROL CENTER</span>
+          <span style="color:var(--gold); font-size:13px;">🛡 SUPER ADMIN CONTROL CENTER</span>
           <span class="tag admin">ADMIN</span>
         </div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">
-          Manage users (block/unblock), tournaments, matches, and teams directly.
+        <div style="font-size:11px; color:var(--muted); margin-bottom:12px;">
+          Full control over users (block/unblock), tournaments, matches, and teams.
         </div>
         <div class="grid-2" style="margin-bottom:12px;">
           <button class="studio-tile" style="padding:12px;" onclick="adminLoadSection('users')" type="button">
@@ -400,7 +447,7 @@
   </main>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
+  <nav class="bottom-bar">
     <button class="nav-btn active" onclick="switchView('matches', this)" type="button"><span>🏏</span><span>Matches</span></button>
     <button class="nav-btn" onclick="switchView('tours', this)" type="button"><span>🏆</span><span>Tours</span></button>
     <button class="nav-btn" onclick="switchView('studio', this)" type="button"><span>📡</span><span>Studio</span></button>
@@ -682,7 +729,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
-    const SUPER_ADMIN_UID = 'YOUR_SUPER_ADMIN_UID_HERE';
+    const SUPER_ADMIN_UID = 'gx74LCy8F6fAboY8jPKgQctd6RG3';
     const OVERLAY_PREFIX = 'https://krikverse.blogspot.com/#overlay=';
 
     const firebaseConfig = {
@@ -1263,6 +1310,89 @@
       });
     }
 
+    // Organizer Hub Inline Panels inside Account Tab
+    function closeOrgPanel() {
+      const panel = document.getElementById('orgDynamicPanel');
+      if (panel) panel.style.display = 'none';
+      ['Teams', 'Tournaments', 'Matches', 'Fixtures'].forEach(k => {
+        const c = document.getElementById('orgCard' + k);
+        if (c) c.style.borderColor = 'var(--line)';
+      });
+    }
+
+    function toggleOrgPanel(sec) {
+      if (!user) return;
+      const panel = document.getElementById('orgDynamicPanel');
+      const title = document.getElementById('orgPanelTitle');
+      const body = document.getElementById('orgPanelBody');
+      if (!panel || !title || !body) return;
+
+      closeOrgPanel();
+      panel.style.display = 'block';
+      const cardId = 'orgCard' + sec.charAt(0).toUpperCase() + sec.slice(1);
+      const activeCard = document.getElementById(cardId);
+      if (activeCard) activeCard.style.borderColor = 'var(--mint)';
+
+      if (sec === 'teams') {
+        title.textContent = '👥 Manage Teams';
+        const mine = Object.keys(teams || {}).filter(id => teams[id] && teams[id].createdBy === user.uid);
+        body.innerHTML = `
+          <div class="actions" style="margin-bottom:10px;">
+            <button class="btn-s mint" onclick="requireAuthModal('teamsModal')" type="button">+ Create / Edit Teams</button>
+          </div>
+          ${mine.length ? mine.map(id => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px;">
+              <div><strong>${teams[id].name}</strong><div style="font-size:10px; color:var(--muted);">${teamPlayersArr(teams[id]).length} players</div></div>
+              <button class="btn-s mint" onclick="requireAuthModal('teamsModal'); selectTeam('${id}')" type="button">Manage</button>
+            </div>
+          `).join('') : '<div class="empty-state" style="padding:14px;">No teams created yet.</div>'}
+        `;
+      } else if (sec === 'tournaments') {
+        title.textContent = '🏆 My Tournaments';
+        const mine = Object.keys(tours || {}).filter(id => tours[id] && (isSuperAdmin || tours[id].createdBy === user.uid));
+        body.innerHTML = `
+          <div class="actions" style="margin-bottom:10px;">
+            <button class="btn-s mint" onclick="requireAuthModal('addTourModal')" type="button">+ Add Tournament</button>
+          </div>
+          ${mine.length ? mine.reverse().map(id => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px;">
+              <div><strong>${tours[id].name || 'Tournament'}</strong><div style="font-size:10px; color:var(--muted);">${tours[id].format || ''} • ${tours[id].overs || 10} Ov</div></div>
+              <button class="btn-s mint" onclick="openTourDetail('${id}')" type="button">View</button>
+            </div>
+          `).join('') : '<div class="empty-state" style="padding:14px;">No tournaments created yet.</div>'}
+        `;
+      } else if (sec === 'matches') {
+        title.textContent = '🏏 My Matches';
+        const mine = Object.keys(matches || {}).filter(id => matches[id] && (isSuperAdmin || matches[id].createdBy === user.uid));
+        body.innerHTML = `
+          <div class="actions" style="margin-bottom:10px;">
+            <button class="btn-s mint" onclick="requireAuthModal('addMatchModal')" type="button">+ Add Match</button>
+          </div>
+          ${mine.length ? mine.reverse().map(id => `
+            <div style="padding:9px 0; border-bottom:1px solid var(--line); font-size:13px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong>${matches[id].teamA} vs ${matches[id].teamB}</strong>
+                <span class="tag ${(matches[id].status || '').toLowerCase() === 'live' ? 'live' : 'done'}">${(matches[id].status || 'LIVE').toUpperCase()}</span>
+              </div>
+              <div class="actions">
+                <button class="btn-s mint" onclick="openScorer('${id}')" type="button">Score</button>
+                <button class="btn-s gold" onclick="copyStr('${OVERLAY_PREFIX}${id}', 'TV Overlay URL copied!')" type="button">Copy Overlay</button>
+                <button class="btn-s rose" onclick="deleteMatchById('${id}'); setTimeout(()=>toggleOrgPanel('matches'), 300);" type="button">Delete</button>
+              </div>
+            </div>
+          `).join('') : '<div class="empty-state" style="padding:14px;">No matches created yet.</div>'}
+        `;
+      } else if (sec === 'fixtures') {
+        title.textContent = '🎲 Auto Fixture Draw';
+        body.innerHTML = `
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+            Shuffle teams randomly to generate Knockout or League fixtures.
+          </div>
+          <button class="btn-block mint" style="margin-top:0;" onclick="requireAuthModal('fixtureModal')" type="button">Open Fixture Draw Tool 🎲</button>
+        `;
+      }
+    }
+
     // Super Admin Controls
     function adminLoadSection(sec) {
       if (!isSuperAdmin) return;
@@ -1316,12 +1446,37 @@
 
     auth.onAuthStateChanged(u => {
       user = u;
-      isSuperAdmin = Boolean(u && SUPER_ADMIN_UID && u.uid === gx74LCy8F6fAboY8jPKgQctd6RG3);
+      isSuperAdmin = Boolean(u && SUPER_ADMIN_UID && u.uid === SUPER_ADMIN_UID);
+
       document.getElementById('topAuthBtn').textContent = u ? 'Account' : 'Sign In';
       document.getElementById('accAuthBtn').textContent = u ? 'Sign Out' : 'Continue with Google';
-      document.getElementById('accBadge').textContent = u ? (isSuperAdmin ? 'SUPER ADMIN' : 'SIGNED IN') : 'GUEST';
+      document.getElementById('accBadge').textContent = u ? (isSuperAdmin ? 'SUPER ADMIN' : 'ORGANIZER') : 'GUEST';
       document.getElementById('accName').textContent = u ? (u.displayName || 'Organizer') : 'Not Signed In';
-      document.getElementById('accEmail').textContent = u ? (u.email || u.uid) : 'Sign in with Google to manage official matches, teams, tournaments, and player profile.';
+      document.getElementById('accEmail').textContent = u ? (u.email || 'Google Account Connected') : 'Sign in with Google to unlock Organizer Tools';
+
+      const avatar = document.getElementById('accAvatar');
+      if (avatar) {
+        if (u && u.photoURL) {
+          avatar.innerHTML = `<img src="${u.photoURL}" alt="Profile" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+        } else {
+          avatar.textContent = u ? code2(u.displayName || 'KV') : 'KV';
+        }
+      }
+
+      const uidRow = document.getElementById('accUidRow');
+      if (uidRow) {
+        if (u) {
+          uidRow.style.display = 'block';
+          uidRow.textContent = 'UID: ' + u.uid;
+        } else {
+          uidRow.style.display = 'none';
+        }
+      }
+
+      const orgWrap = document.getElementById('orgHubWrap');
+      if (orgWrap) orgWrap.style.display = u ? 'block' : 'none';
+      if (!u) closeOrgPanel();
+
       document.getElementById('superAdminCard').style.display = isSuperAdmin ? 'block' : 'none';
       drawMatches();
     });
