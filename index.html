@@ -100,7 +100,7 @@
       box-shadow: 0 0 0 4px rgba(255, 59, 92, 0.22); display: inline-block; margin-right: 7px;
     }
 
-    /* Search & Filter */
+    /* Search */
     .search-box {
       width: 100%; background: var(--surface); border: 1px solid var(--line);
       color: var(--text); padding: 11px 14px; border-radius: 14px;
@@ -108,6 +108,110 @@
     }
     .search-box:focus { border-color: var(--mint); }
 
+    /* Hero Banner (Right after Search Bar) */
+    .hero-card {
+      background: linear-gradient(135deg, #0d2a2e 0%, #101b33 55%, #162442 100%);
+      border: 1px solid rgba(16, 232, 148, 0.28);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid rgba(16, 232, 148, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .hero-card h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+    .hero-card p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    /* Live Streaming Showcase Card */
+    .stream-card {
+      background: linear-gradient(145deg, #161829, #0e1525);
+      border: 1px solid rgba(255, 59, 92, 0.38);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .stream-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .stream-title {
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stream-banner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 232, 148, 0.35);
+      background: linear-gradient(135deg, rgba(7, 15, 28, 0.5), rgba(7, 15, 28, 0.92)),
+                  url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+    .stream-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stream-play {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 59, 92, 0.92);
+      border: 2px solid rgba(255,255,255,0.85);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin: auto;
+      box-shadow: 0 0 20px rgba(255, 59, 92, 0.55);
+    }
+    .stream-strip {
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid rgba(16, 232, 148, 0.4);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      gap: 6px;
+    }
+
+    /* Filter Tabs */
     .seg-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr);
       background: var(--surface); border: 1px solid var(--line);
@@ -189,39 +293,21 @@
     /* Bottom Navigation (Evenly Balanced 4 Tabs) */
     .bottom-bar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: var(--nav-h);
+      left: 0; right: 0; bottom: 0;
+      width: 100%; height: var(--nav-h);
       background: rgba(7, 11, 20, 0.96);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      padding: 0;
-      margin: 0;
-      z-index: 50;
+      display: flex; align-items: stretch; justify-content: space-between;
+      padding: 0; margin: 0; z-index: 50;
     }
     .nav-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      height: 100%;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 4px 2px;
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      font-family: inherit;
+      flex: 1 1 0; min-width: 0; height: 100%;
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 4px 2px;
+      font-size: 11px; font-weight: 700; text-align: center;
+      cursor: pointer; font-family: inherit;
     }
     .nav-btn span { display: block; white-space: nowrap; }
     .nav-btn span:first-child { font-size: 19px; line-height: 1.1; }
@@ -331,6 +417,38 @@
     <!-- TAB 1: MATCHES -->
     <section id="view-matches" class="view active">
       <input id="searchInput" class="search-box" oninput="drawMatches()" placeholder="Search match, team, or round..." type="search" />
+
+      <!-- 1. HERO: LOCAL CRICKET STREAM & SCORING (Right after Search Bar) -->
+      <div class="hero-card">
+        <span class="hero-tag">LOCAL CRICKET STREAM &amp; SCORING</span>
+        <h1>Your Local Cricket. Live.</h1>
+        <p>Score an instant private match without signing in, or sign in with Google to host tournaments, live streams, and TV broadcast overlays.</p>
+        <div class="actions">
+          <button class="btn-s gold" onclick="openModal('quickMatchModal')" type="button">⚡ Quick Match (No Login)</button>
+          <button class="btn-s mint" onclick="requireAuthModal('addMatchModal')" type="button">+ Official Match</button>
+        </div>
+      </div>
+
+      <!-- 2. LOCAL CRICKET LIVE STREAMING -->
+      <div class="stream-card">
+        <div class="stream-head">
+          <div class="stream-title"><span class="live-dot" style="margin-right:0;"></span> Local Cricket Live Streaming</div>
+          <button class="btn-s rose" onclick="requireAuthModal('streamModal')" type="button">📡 Start Your Live Stream</button>
+        </div>
+        <div class="stream-banner" onclick="openFeaturedStream()">
+          <div class="stream-badges">
+            <span class="tag live">● LIVE STREAMING</span>
+            <span class="tag done">HD • TV OVERLAY</span>
+          </div>
+          <div class="stream-play">▶</div>
+          <div class="stream-strip">
+            <strong id="featuredStreamTeams" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Local Premier Match</strong>
+            <span id="featuredStreamScore" style="color:var(--mint); font-weight:800; white-space:nowrap;">Watch Live →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Match Cards -->
       <div class="seg-tabs">
         <button class="seg-tab active" onclick="setFilter('all', this)" type="button">All</button>
         <button class="seg-tab" onclick="setFilter('live', this)" type="button">Live</button>
@@ -383,7 +501,6 @@
 
     <!-- TAB 4: ACCOUNT, ORGANIZER HUB & SUPER ADMIN -->
     <section id="view-account" class="view">
-      <!-- Google Account Profile Header -->
       <div class="card" style="background:linear-gradient(145deg,#13233d,#0c1424); border-color:rgba(16,232,148,0.28);">
         <div class="card-head">
           <span>GOOGLE ACCOUNT</span>
@@ -400,7 +517,7 @@
         <button class="btn-block mint" style="margin-top:0;" id="accAuthBtn" onclick="toggleAuth()" type="button">Continue with Google</button>
       </div>
 
-      <!-- Organizer Management Hub (Visible after Sign In) -->
+      <!-- Organizer Management Hub -->
       <div id="orgHubWrap" style="display:none;">
         <div style="margin:14px 2px 10px;">
           <div style="font-size:14px; font-weight:900; color:var(--text);">Organizer Management</div>
@@ -430,7 +547,6 @@
           </button>
         </div>
 
-        <!-- Inline Organizer Dynamic Panel -->
         <div class="card" id="orgDynamicPanel" style="display:none; border-color:rgba(16,232,148,0.32);">
           <div class="card-head" style="border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px;">
             <strong id="orgPanelTitle" style="color:var(--mint); font-size:13px;">Section</strong>
@@ -440,7 +556,7 @@
         </div>
       </div>
 
-      <!-- Super Admin Control Center (Visible only for Super Admin UID) -->
+      <!-- Super Admin Control Center -->
       <div class="card" id="superAdminCard" style="display:none; border-color:rgba(251,191,36,0.45); background:linear-gradient(155deg,#181a24,#0d1018);">
         <div class="card-head">
           <span style="color:var(--gold); font-size:13px;">🛡 SUPER ADMIN CONTROL CENTER</span>
@@ -780,6 +896,7 @@
     let tours = {};
     let teams = {};
     let selectedTeamId = null;
+    let featuredMatchId = null;
 
     let srId = null;
     let srPrivate = false;
@@ -853,6 +970,33 @@
       return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(raw.trim()) + '&show_text=false&autoplay=0';
     }
 
+    function updateFeaturedStream() {
+      const ids = Object.keys(matches || {}).reverse();
+      featuredMatchId = ids.find(id => {
+        const m = matches[id] || {};
+        return (m.streamId || m.fbStreamUrl) && (m.status || 'live').toLowerCase() === 'live';
+      }) || ids.find(id => (matches[id] && (matches[id].streamId || matches[id].fbStreamUrl))) || ids.find(id => (matches[id] && (matches[id].status || 'live').toLowerCase() === 'live')) || null;
+
+      const tEl = document.getElementById('featuredStreamTeams');
+      const sEl = document.getElementById('featuredStreamScore');
+      if (!tEl || !sEl) return;
+
+      if (featuredMatchId && matches[featuredMatchId]) {
+        const m = matches[featuredMatchId];
+        const l = live[featuredMatchId] || {};
+        tEl.textContent = (m.teamA || 'Team A') + ' vs ' + (m.teamB || 'Team B');
+        sEl.textContent = `${l.runs || 0}/${l.wickets || 0} (${l.overs || 0}.${l.balls || 0}) →`;
+      } else {
+        tEl.textContent = 'Local Premier Match';
+        sEl.textContent = 'Start Stream →';
+      }
+    }
+
+    function openFeaturedStream() {
+      if (featuredMatchId) openScorecard(featuredMatchId);
+      else requireAuthModal('streamModal');
+    }
+
     function canDeleteMatch(m) {
       if (!user || !m) return false;
       return isSuperAdmin || m.createdBy === user.uid;
@@ -916,6 +1060,7 @@
     }
 
     function drawMatches() {
+      updateFeaturedStream();
       const box = document.getElementById('matchesList');
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const ids = Object.keys(matches || {}).reverse();
