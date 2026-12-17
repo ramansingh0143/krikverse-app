@@ -1,89 +1,606 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#052e23" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>KrikVerse App</title>
 
-  <title>Krikverse - Live Cricket</title>
-  <meta name="description" content="Krikverse - Live Cricket Scores, Matches and Updates">
-
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Krikverse">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #06110e;
+      --surface: #0d1f1a;
+      --surface-2: #122b24;
+      --accent: #00e68a;
+      --accent-dark: #04291c;
+      --danger: #ff4d61;
+      --warn: #fbbf24;
+      --text: #f3faf7;
+      --muted: #8ea99f;
+      --border: rgba(255, 255, 255, 0.08);
+      --nav-h: 68px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      background: #071426;
-      color: white;
-      font-family: Arial, sans-serif;
+      padding: 0 0 calc(var(--nav-h) + 18px) 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
     }
-    header {
-      height: 58px;
+
+    /* App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 17, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      padding: 0 16px;
-      background: #0b1b30;
-      border-bottom: 1px solid #22334a;
+      justify-content: space-between;
     }
-    .logo {
-      font-size: 23px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #00e68a, #008a52);
+      display: grid;
+      place-items: center;
       font-weight: 900;
+      font-size: 15px;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.2);
     }
-    .logo span { color: #00d084; }
-    main {
-      height: calc(100dvh - 58px);
-    }
-    iframe {
+    .brand-logo img {
       width: 100%;
       height: 100%;
-      border: 0;
-      background: white;
+      object-fit: cover;
+      display: block;
     }
-    .fallback {
-      padding: 10px;
+    .brand-title { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.1; }
+    .brand-sub { font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn.primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    /* Main Container & Tabs */
+    .container { padding: 14px 16px; max-width: 680px; margin: 0 auto; }
+    .tab-view { display: none; animation: fadeIn 0.2s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Live Ticker Strip */
+    .sync-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Filter Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    /* Match Cards */
+    .card {
+      background: linear-gradient(155deg, var(--surface), #0a1915);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge.live { background: rgba(255, 77, 97, 0.18); color: #ff6b7d; border: 1px solid rgba(255, 77, 97, 0.35); }
+    .badge.done { background: rgba(0, 230, 138, 0.14); color: var(--accent); border: 1px solid rgba(0, 230, 138, 0.3); }
+
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .team-info { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .team-avatar {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--accent);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 900;
+      border: 1px solid var(--border);
+    }
+    .team-score { text-align: right; font-weight: 900; font-size: 16px; }
+    .team-overs { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-note { font-size: 11px; color: var(--warn); font-weight: 600; }
+    .btn-row { display: flex; gap: 6px; }
+    .btn-sm {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm.accent { background: rgba(0, 230, 138, 0.14); color: var(--accent); border-color: rgba(0, 230, 138, 0.35); }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .tool-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tool-tile span { font-size: 24px; }
+    .tool-tile strong { font-size: 13px; }
+    .tool-tile small { font-size: 11px; color: var(--muted); }
+
+    /* Empty & Loading */
+    .empty-box {
       text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
       font-size: 13px;
-      background: #10243b;
     }
-    a { color: #00d084; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(6, 17, 14, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 60;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-item .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--accent); }
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="logo">KRIK<span>VERSE</span></div>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" id="appLogoSlot">
+        <img src="./icon-512.png" alt="KrikVerse" onerror="this.style.display='none'; this.parentElement.textContent='KV';" />
+      </div>
+      <div>
+        <div class="brand-title">KrikVerse</div>
+        <div class="brand-sub">Live App</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnRefresh" onclick="refreshAll()" type="button">↻</button>
+      <button class="icon-btn primary" id="btnAuth" onclick="handleAuthClick()" type="button">Sign In</button>
+    </div>
   </header>
 
-  <main>
-    <iframe
-      src="https://krikverse.blogspot.com/"
-      title="Krikverse Cricket Website">
-    </iframe>
+  <main class="container">
+    <!-- Live Sync Status -->
+    <div class="sync-strip">
+      <span><span class="live-dot"></span><strong id="syncStatusText">Connecting Firebase...</strong></span>
+      <span style="color:var(--muted);" id="liveMatchCount">0 Live</span>
+    </div>
+
+    <!-- TAB 1: MATCHES -->
+    <section id="tab-matches" class="tab-view active">
+      <div class="pills">
+        <button class="pill active" onclick="setFilter('all', this)">All Matches</button>
+        <button class="pill" onclick="setFilter('live', this)">● Live</button>
+        <button class="pill" onclick="setFilter('completed', this)">Completed</button>
+      </div>
+      <div id="matchesList">
+        <div class="empty-box">Loading live matches from KrikVerse database...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOURNAMENTS -->
+    <section id="tab-tournaments" class="tab-view">
+      <div id="tournamentsList">
+        <div class="empty-box">Loading tournaments...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STUDIO & TOOLS -->
+    <section id="tab-tools" class="tab-view">
+      <div class="tools-grid">
+        <button class="tool-tile" onclick="openSiteLink('')">
+          <span>⚡</span>
+          <strong>Quick Match</strong>
+          <small>Score without login</small>
+        </button>
+        <button class="tool-tile" onclick="openSiteLink('#live-streaming')">
+          <span>📡</span>
+          <strong>Live Stream Studio</strong>
+          <small>YouTube & Facebook Live</small>
+        </button>
+        <button class="tool-tile" onclick="openSiteLink('')">
+          <span>🏆</span>
+          <strong>Add Tournament</strong>
+          <small>Create & manage fixtures</small>
+        </button>
+        <button class="tool-tile" onclick="copyOverlaySample()">
+          <span>📺</span>
+          <strong>TV Score Overlay</strong>
+          <small>Copy Prism Live URL</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
+    <section id="tab-profile" class="tab-view">
+      <div class="card" id="profileCard">
+        <div style="font-size:15px; font-weight:800; margin-bottom:6px;" id="profileName">Guest User</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:14px;" id="profileEmail">Sign in with Google to sync your organizer account & My Cricket Profile.</div>
+        <div class="btn-row">
+          <button class="btn-sm accent" onclick="handleAuthClick()" id="profileAuthBtn">Sign In with Google</button>
+          <button class="btn-sm" onclick="openSiteLink('')">Open Full Web Portal ↗</button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div class="fallback">
-    Website नहीं खुल रही?
-    <a href="https://krikverse.blogspot.com/" target="_blank">
-      Open Krikverse
-    </a>
-  </div>
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('matches', this)">
+      <span class="nav-icon">🏏</span>
+      <span>Matches</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tournaments', this)">
+      <span class="nav-icon">🏆</span>
+      <span>Tours</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tools', this)">
+      <span class="nav-icon">📡</span>
+      <span>Studio</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('profile', this)">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-          .then(reg => console.log("Krikverse SW registered", reg))
-          .catch(err => console.log("SW error", err));
+    const SITE_URL = 'https://krikverse.blogspot.com/';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_NWEUQP2yczU8rhYOVwFrpkqR-g1zt6E",
+      authDomain: "krikverse.firebaseapp.com",
+      databaseURL: "https://krikverse-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "krikverse",
+      storageBucket: "krikverse.firebasestorage.app",
+      messagingSenderId: "259712558512",
+      appId: "1:259712558512:web:9eac43ea0a313d7c7e2275"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    let currentUser = null;
+    let currentFilter = 'all';
+    let allMatches = {};
+    let liveScores = {};
+    let allTournaments = {};
+
+    // Register Service Worker for PWA & auto-update
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    function switchTab(tabName, el) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function setFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderMatches();
+    }
+
+    function openSiteLink(hashOrPath) {
+      window.open(SITE_URL + (hashOrPath || ''), '_blank');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert(msg || 'Copied!')).catch(() => prompt('Copy this link:', text));
+      } else {
+        prompt('Copy this link:', text);
+      }
+    }
+
+    function copyOverlaySample() {
+      const liveIds = Object.keys(allMatches).filter(id => (allMatches[id].status || '').toLowerCase() === 'live');
+      const id = liveIds[0] || 'MATCH_ID';
+      copyText(SITE_URL + '#overlay=' + id, 'TV Overlay URL copied: ' + id);
+    }
+
+    function initials(name) {
+      return (name || 'KV').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+
+    function renderMatches() {
+      const container = document.getElementById('matchesList');
+      const keys = Object.keys(allMatches || {}).reverse();
+      let liveCount = 0;
+
+      const filtered = keys.filter(id => {
+        const m = allMatches[id] || {};
+        const st = (m.status || 'live').toLowerCase();
+        if (st === 'live') liveCount++;
+        if (currentFilter === 'live') return st === 'live';
+        if (currentFilter === 'completed') return st === 'completed';
+        return true;
+      });
+
+      document.getElementById('liveMatchCount').textContent = liveCount + ' Live';
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-box">No matches found for this filter.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.slice(0, 25).map(id => {
+        const m = allMatches[id] || {};
+        const l = liveScores[id] || {};
+        const isLive = (m.status || 'live').toLowerCase() === 'live';
+        const teamA = m.teamA || 'Team A';
+        const teamB = m.teamB || 'Team B';
+        const runs = l.runs || 0;
+        const wkts = l.wickets || 0;
+        const overs = (l.overs || 0) + '.' + (l.balls || 0);
+        const batTeam = l.battingTeam || teamA;
+        const scoreStr = runs + '/' + wkts;
+        const note = m.tossText || (isLive ? 'Live ball-by-ball updates active' : 'Match completed');
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span>${m.stage || 'Local Match'} • ${m.totalOvers || 10} Ov</span>
+              <span class="badge ${isLive ? 'live' : 'done'}">${isLive ? '● LIVE' : 'COMPLETED'}</span>
+            </div>
+            <div class="team-row">
+              <div class="team-info">
+                <div class="team-avatar">${initials(teamA)}</div>
+                <span>${teamA}</span>
+              </div>
+              <div class="team-score">
+                ${batTeam === teamA ? scoreStr : '—'}
+                <div class="team-overs">${batTeam === teamA ? '(' + overs + ' Ov)' : ''}</div>
+              </div>
+            </div>
+            <div class="team-row">
+              <div class="team-info">
+                <div class="team-avatar">${initials(teamB)}</div>
+                <span>${teamB}</span>
+              </div>
+              <div class="team-score">
+                ${batTeam === teamB ? scoreStr : '—'}
+                <div class="team-overs">${batTeam === teamB ? '(' + overs + ' Ov)' : ''}</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="card-note">${note}</span>
+              <div class="btn-row">
+                <button class="btn-sm accent" onclick="openSiteLink('#match=${id}')">Scorecard</button>
+                <button class="btn-sm" onclick="copyText('${SITE_URL}#overlay=${id}', 'Overlay link copied!')">Overlay</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTournaments() {
+      const container = document.getElementById('tournamentsList');
+      const keys = Object.keys(allTournaments || {}).reverse();
+      if (!keys.length) {
+        container.innerHTML = '<div class="empty-box">No tournaments available yet.</div>';
+        return;
+      }
+      container.innerHTML = keys.map(id => {
+        const t = allTournaments[id] || {};
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span>${t.format || 'Tournament'} • ${t.ball || 'Tennis'}</span>
+              <span class="badge done">${t.overs || 10} Ov</span>
+            </div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:4px;">${t.name || 'Unnamed Tournament'}</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">📍 ${t.city || 'Local Ground'}</div>
+            <div class="btn-row">
+              <button class="btn-sm accent" onclick="openSiteLink('')">Open in Portal ↗</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAuthClick() {
+      if (currentUser) {
+        if (confirm('Sign out from KrikVerse App?')) auth.signOut();
+      } else {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch(err => alert('Sign-In Error: ' + err.message));
+      }
+    }
+
+    auth.onAuthStateChanged(user => {
+      currentUser = user;
+      document.getElementById('btnAuth').textContent = user ? 'Account' : 'Sign In';
+      document.getElementById('profileAuthBtn').textContent = user ? 'Sign Out' : 'Sign In with Google';
+      document.getElementById('profileName').textContent = user ? (user.displayName || 'Organizer') : 'Guest User';
+      document.getElementById('profileEmail').textContent = user ? (user.email || 'Signed in with Google') : 'Sign in with Google to sync your organizer account & My Cricket Profile.';
+    });
+
+    function refreshAll() {
+      document.getElementById('syncStatusText').textContent = 'Syncing...';
+      db.ref('matches').once('value').then(s => { allMatches = s.val() || {}; renderMatches(); document.getElementById('syncStatusText').textContent = 'Live Sync Active'; });
+      db.ref('live').once('value').then(s => { liveScores = s.val() || {}; renderMatches(); });
+      db.ref('tournaments').once('value').then(s => { allTournaments = s.val() || {}; renderTournaments(); });
+    }
+
+    // Real-time listeners
+    db.ref('matches').on('value', s => {
+      allMatches = s.val() || {};
+      document.getElementById('syncStatusText').textContent = 'Live Sync Active';
+      renderMatches();
+    });
+
+    db.ref('live').on('value', s => {
+      liveScores = s.val() || {};
+      renderMatches();
+    });
+
+    db.ref('tournaments').on('value', s => {
+      allTournaments = s.val() || {};
+      renderTournaments();
+    });
   </script>
 </body>
 </html>
