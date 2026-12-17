@@ -271,6 +271,7 @@
     .btn-s.mint { background: var(--mint-soft); color: var(--mint); border-color: rgba(16,232,148,0.35); }
     .btn-s.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(251,191,36,0.35); }
     .btn-s.rose { background: var(--rose-soft); color: #ff758d; border-color: rgba(255,59,92,0.35); }
+    .btn-s.sky { background: rgba(56,189,248,0.14); color: var(--sky); border-color: rgba(56,189,248,0.35); }
 
     /* Studio Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
@@ -605,6 +606,9 @@
     <div class="modal-inner">
       <div id="scYtWrap" class="vid-frame" style="display:none;"><iframe id="scYtFrame" allowfullscreen></iframe></div>
       <div id="scFbWrap" class="vid-frame" style="display:none;"><iframe id="scFbFrame" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div id="scNoStream" class="empty-state" style="display:none; margin-bottom:12px; padding:14px;">
+        Live video stream is not active for this match. Live ball-by-ball scorecard is shown below.
+      </div>
 
       <div class="score-board">
         <div style="font-size:12px; color:var(--mint); font-weight:800;" id="scBatTeam">TEAM</div>
@@ -620,10 +624,11 @@
         <div class="balls-row" id="scBalls"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="scOwnerActions">
         <div class="actions">
-          <button class="btn-s mint" id="scScoreBtn" type="button">⚡ Score Match</button>
-          <button class="btn-s gold" id="scOverlayBtn" type="button">📺 Copy TV Overlay URL</button>
+          <button class="btn-s mint" id="scScoreBtn" style="display:none;" type="button">⚡ Score Match</button>
+          <button class="btn-s sky" id="scStreamBtn" style="display:none;" type="button">📡 Live Stream</button>
+          <button class="btn-s gold" id="scOverlayBtn" style="display:none;" type="button">📺 TV Overlay</button>
           <button class="btn-s rose" id="scDeleteBtn" style="display:none;" type="button">🗑 Delete Match</button>
         </div>
       </div>
@@ -970,6 +975,19 @@
       return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(raw.trim()) + '&show_text=false&autoplay=0';
     }
 
+    // Only the match creator (or Super Admin) can Score, open Live Stream setup, copy TV Overlay, or Delete
+    function canManageMatch(m) {
+      if (!user || !m) return false;
+      return isSuperAdmin || (m.createdBy && m.createdBy === user.uid);
+    }
+
+    function openMatchStreamForId(id) {
+      if (!user) { alert('Please sign in with Google first.'); return switchView('account'); }
+      if (!matches[id] || !canManageMatch(matches[id])) return alert('Only the match organizer can manage live stream.');
+      prepStreamModal(id);
+      openModal('streamModal');
+    }
+
     function updateFeaturedStream() {
       const ids = Object.keys(matches || {}).reverse();
       featuredMatchId = ids.find(id => {
@@ -997,14 +1015,9 @@
       else requireAuthModal('streamModal');
     }
 
-    function canDeleteMatch(m) {
-      if (!user || !m) return false;
-      return isSuperAdmin || m.createdBy === user.uid;
-    }
-
     function deleteMatchById(id) {
       if (!id || !matches[id]) return;
-      if (!canDeleteMatch(matches[id])) return alert('You do not have permission to delete this match.');
+      if (!canManageMatch(matches[id])) return alert('You do not have permission to delete this match.');
       if (!confirm('Delete match "' + (matches[id].teamA || 'Team A') + ' vs ' + (matches[id].teamB || 'Team B') + '"?')) return;
       const up = {};
       up['matches/' + id] = null;
@@ -1039,7 +1052,7 @@
           scoreA = i1Score; oversA = i1Overs;
           scoreB = curScore; oversB = curOvers;
         } else {
-          scoreB = i1Score; oversB = i1Overs;
+          scoreB = i1Score; oversB = curOvers;
           scoreA = curScore; oversA = curOvers;
         }
       } else if (l.innings === 2 && l.target) {
@@ -1087,13 +1100,20 @@
         const l = live[id] || {};
         const isLive = (m.status || 'live').toLowerCase() === 'live';
         const info = getInningsScores(m, l);
-        const showDel = canDeleteMatch(m);
+        const owner = canManageMatch(m);
 
         let note = m.tossText || (isLive ? 'Live ball-by-ball' : 'Completed');
         if (l.innings === 2 && l.target) {
           const need = Math.max(0, l.target - (l.runs || 0));
           note = isLive ? `Target: ${l.target} • Need ${need} runs` : `Target: ${l.target} • Completed`;
         }
+
+        const ownerBtns = owner ? `
+          <button class="btn-s" onclick="openScorer('${id}')" type="button">Score</button>
+          <button class="btn-s sky" onclick="openMatchStreamForId('${id}')" type="button">Live Stream</button>
+          <button class="btn-s gold" onclick="copyStr('${OVERLAY_PREFIX}${id}', 'TV Overlay URL copied!')" type="button">TV Overlay</button>
+          <button class="btn-s rose" onclick="deleteMatchById('${id}')" type="button">Delete</button>
+        ` : '';
 
         return `
           <article class="card ${isLive ? 'live-card' : ''}">
@@ -1113,8 +1133,7 @@
               <span class="note-line">${note}</span>
               <div class="actions">
                 <button class="btn-s mint" onclick="openScorecard('${id}')" type="button">Scorecard</button>
-                <button class="btn-s" onclick="openScorer('${id}')" type="button">Score</button>
-                ${showDel ? `<button class="btn-s rose" onclick="deleteMatchById('${id}')" type="button">Delete</button>` : ''}
+                ${ownerBtns}
               </div>
             </div>
           </article>
@@ -1207,14 +1226,30 @@
       if (m.fbStreamUrl) { fbWrap.style.display = 'block'; fbFrame.src = fbEmbed(m.fbStreamUrl); }
       else { fbWrap.style.display = 'none'; fbFrame.src = ''; }
 
-      document.getElementById('scScoreBtn').onclick = () => { closeModal('scorecardModal'); openScorer(id); };
-      document.getElementById('scOverlayBtn').onclick = () => copyStr(OVERLAY_PREFIX + id, 'TV Overlay URL copied!');
+      document.getElementById('scNoStream').style.display = (!yId && !m.fbStreamUrl) ? 'block' : 'none';
 
+      const owner = canManageMatch(m);
+      const ownerBox = document.getElementById('scOwnerActions');
+      const scBtn = document.getElementById('scScoreBtn');
+      const stBtn = document.getElementById('scStreamBtn');
+      const ovBtn = document.getElementById('scOverlayBtn');
       const delBtn = document.getElementById('scDeleteBtn');
-      if (canDeleteMatch(m)) {
+
+      if (owner) {
+        ownerBox.style.display = 'block';
+        scBtn.style.display = 'inline-block';
+        stBtn.style.display = 'inline-block';
+        ovBtn.style.display = 'inline-block';
         delBtn.style.display = 'inline-block';
+        scBtn.onclick = () => { closeModal('scorecardModal'); openScorer(id); };
+        stBtn.onclick = () => { closeModal('scorecardModal'); openMatchStreamForId(id); };
+        ovBtn.onclick = () => copyStr(OVERLAY_PREFIX + id, 'TV Overlay URL copied!');
         delBtn.onclick = () => deleteMatchById(id);
       } else {
+        ownerBox.style.display = 'none';
+        scBtn.style.display = 'none';
+        stBtn.style.display = 'none';
+        ovBtn.style.display = 'none';
         delBtn.style.display = 'none';
       }
 
@@ -1288,6 +1323,7 @@
     function openScorer(id) {
       if (!user) { alert('Official match score karne ke liye Google Sign-In karein.'); return switchView('account'); }
       const m = matches[id] || {};
+      if (!canManageMatch(m)) { alert('Sirf match banane wala organizer hi is match ka score update kar sakta hai.'); return; }
       const l = live[id] || {};
       srId = id; srPrivate = false; srHist = [];
       sr = {
@@ -1471,29 +1507,35 @@
       document.getElementById('fxOutput').innerHTML = html;
     }
 
-    // Stream & Overlay
-    function prepStreamModal() {
+    // Stream & Overlay (Strictly for match owner or Super Admin)
+    function prepStreamModal(preferredId) {
       const sel = document.getElementById('stMatchSelect');
-      const mine = Object.keys(matches).filter(id => user && (isSuperAdmin || matches[id].createdBy === user.uid));
-      sel.innerHTML = mine.length ? mine.map(id => `<option value="${id}">${matches[id].teamA} vs ${matches[id].teamB}</option>`).join('') : '<option value="">No matches available</option>';
+      const mine = Object.keys(matches).filter(id => canManageMatch(matches[id]));
+      sel.innerHTML = mine.length
+        ? mine.map(id => `<option value="${id}">${matches[id].teamA} vs ${matches[id].teamB}</option>`).join('')
+        : '<option value="">No matches created by you</option>';
+      if (preferredId && mine.indexOf(preferredId) !== -1) {
+        sel.value = preferredId;
+      }
       onStreamMatchChange();
     }
     function onStreamMatchChange() {
       const id = document.getElementById('stMatchSelect').value;
       const m = matches[id] || {};
-      document.getElementById('stYtInput').value = m.streamId || '';
-      document.getElementById('stFbInput').value = m.fbStreamUrl || '';
-      document.getElementById('stOverlayUrl').value = id ? (OVERLAY_PREFIX + id) : '';
+      const allowed = id && canManageMatch(m);
+      document.getElementById('stYtInput').value = allowed ? (m.streamId || '') : '';
+      document.getElementById('stFbInput').value = allowed ? (m.fbStreamUrl || '') : '';
+      document.getElementById('stOverlayUrl').value = allowed ? (OVERLAY_PREFIX + id) : '';
     }
     function saveStreamLink(kind) {
       const id = document.getElementById('stMatchSelect').value;
-      if (!user || !id) return;
+      if (!id || !canManageMatch(matches[id])) return alert('Not authorized for this match.');
       if (kind === 'yt') db.ref('matches/' + id + '/streamId').set(ytId(document.getElementById('stYtInput').value)).then(() => alert('YouTube link saved!'));
       else db.ref('matches/' + id + '/fbStreamUrl').set(document.getElementById('stFbInput').value.trim()).then(() => alert('Facebook link saved!'));
     }
     function clearStreamLink(kind) {
       const id = document.getElementById('stMatchSelect').value;
-      if (!user || !id) return;
+      if (!id || !canManageMatch(matches[id])) return alert('Not authorized for this match.');
       if (kind === 'yt') { document.getElementById('stYtInput').value = ''; db.ref('matches/' + id + '/streamId').remove(); }
       else { document.getElementById('stFbInput').value = ''; db.ref('matches/' + id + '/fbStreamUrl').remove(); }
     }
@@ -1602,7 +1644,7 @@
         `;
       } else if (sec === 'matches') {
         title.textContent = '🏏 My Matches';
-        const mine = Object.keys(matches || {}).filter(id => matches[id] && (isSuperAdmin || matches[id].createdBy === user.uid));
+        const mine = Object.keys(matches || {}).filter(id => matches[id] && canManageMatch(matches[id]));
         body.innerHTML = `
           <div class="actions" style="margin-bottom:10px;">
             <button class="btn-s mint" onclick="requireAuthModal('addMatchModal')" type="button">+ Add Match</button>
@@ -1615,7 +1657,8 @@
               </div>
               <div class="actions">
                 <button class="btn-s mint" onclick="openScorer('${id}')" type="button">Score</button>
-                <button class="btn-s gold" onclick="copyStr('${OVERLAY_PREFIX}${id}', 'TV Overlay URL copied!')" type="button">Copy Overlay</button>
+                <button class="btn-s sky" onclick="openMatchStreamForId('${id}')" type="button">Live Stream</button>
+                <button class="btn-s gold" onclick="copyStr('${OVERLAY_PREFIX}${id}', 'TV Overlay URL copied!')" type="button">TV Overlay</button>
                 <button class="btn-s rose" onclick="deleteMatchById('${id}'); setTimeout(()=>toggleOrgPanel('matches'), 300);" type="button">Delete</button>
               </div>
             </div>
