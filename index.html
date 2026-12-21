@@ -213,25 +213,7 @@
     .squad-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
     .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; margin-top: 12px; }
     .qr-wrap img, .qr-wrap canvas { background: #fff; padding: 6px; border-radius: 8px; max-width: 152px; }
-
-    /* CricHeroes-inspired compact live scorecard */
-    .score-board { background:#1d1d1f; border:1px solid #303034; border-radius:18px; padding:17px 16px; margin:10px 0 12px; position:relative; }
-    .score-board:after { content:"LIVE"; position:absolute; right:14px; top:14px; background:#e52335; color:#fff; border-radius:20px; padding:5px 11px; font-size:10px; font-weight:900; }
-    .big-score { font-size:32px; font-weight:950; letter-spacing:-1px; line-height:1.2; margin:5px 0; color:#fff; }
-    #scBatTeam { max-width:78%; font-size:13px!important; color:#ddd!important; }
-    #scOvers { display:inline-block; margin-left:7px; }
-    .score-metrics { display:flex; gap:16px; flex-wrap:wrap; color:#aaa; font-size:12px; margin-top:9px; }
-    .score-metrics strong { color:#eee; }
-    .card { border-radius:18px; }
-    .sc-live-table { background:#1d1d1f; border:1px solid #303034; border-radius:18px; padding:12px 14px; margin:12px 0; }
-    .sc-live-table h3 { font-size:13px; color:#999; margin:5px 0 8px; }
-    .sc-live-table .tbl { font-size:13px; }
-    .sc-live-table .tbl th { font-size:10px; }
-    .sc-live-table .tbl td { padding:9px 5px; }
-    .sc-live-table .player-name { color:#7fc8bd; }
-    .sc-partnership { color:#aaa; font-size:12px; padding:9px 2px; }
-    .btn-block { border-radius:14px; background:#202124; border:1px solid #343438; padding:14px 10px; font-weight:850; }
-\n  </style>
+  </style>
 </head>
 <body>
 
@@ -404,7 +386,7 @@
         <div class="big-score" id="scScore">0/0</div>
         <div style="font-size:13px;color:var(--muted);" id="scOvers">0.0 Overs</div>
         <div style="font-size:12px;color:var(--gold);margin-top:6px;" id="scChase"></div>
-        <div class="score-metrics"><span>CRR: <strong id="scCrr">0.00</strong></span><span>Projected: <strong id="scProjected">0</strong></span></div><div style="font-size:12px;color:#bbb;margin-top:9px;" id="scToss"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="scToss"></div>
       </div>
 
       <div class="card">
@@ -537,6 +519,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
+    // Reliable connection state feedback for scorers and organizers.
+    function setConnectionState(state, message) {
+      const el = document.getElementById('connText');
+      if (!el) return;
+      el.textContent = message || state;
+      el.style.color = state === 'online' ? '#55d6a5' : state === 'offline' ? '#ff7b86' : '#f2c66d';
+      el.setAttribute('aria-live', 'polite');
+    }
     const SUPER_ADMIN_UID = 'gx74LCy8F6fAboY8jPKgQctd6RG3';
     const OVERLAY_PREFIX = 'https://krikverse.blogspot.com/#overlay=';
     const firebaseConfig = { apiKey:"AIzaSyD_NWEUQP2yczU8rhYOVwFrpkqR-g1zt6E", authDomain:"krikverse.firebaseapp.com", databaseURL:"https://krikverse-default-rtdb.asia-southeast1.firebasedatabase.app", projectId:"krikverse", storageBucket:"krikverse.firebasestorage.app", messagingSenderId:"259712558512", appId:"1:259712558512:web:9eac43ea0a313d7c7e2275" };
@@ -685,7 +675,7 @@
 
     function drawMatches(){ updateFeaturedStream(); const box=document.getElementById('matchesList'),q=(document.getElementById('searchInput').value||'').trim().toLowerCase(),ids=Object.keys(matches||{}).reverse(); let liveCnt=0; const list=ids.filter(id=>{const m=matches[id]||{},isLive=(m.status||'live').toLowerCase()==='live';if(isLive)liveCnt++;if(filterMode==='live'&&!isLive)return false;if(filterMode==='completed'&&isLive)return false;if(q&&(((m.teamA||'')+' '+(m.teamB||'')+' '+(m.stage||'')).toLowerCase().indexOf(q)===-1))return false;return true;}); document.getElementById('liveBadge').textContent=liveCnt+' LIVE'; if(!list.length){box.innerHTML='<div class="empty-state">No matches found.</div>';return;} box.innerHTML=list.slice(0,35).map(id=>{const m=matches[id]||{},l=live[id]||{},isLive=(m.status||'live').toLowerCase()==='live',info=getInningsScores(m,l),owner=canManageMatch(m);let note=m.result||(m.tossText||(isLive?'Live ball-by-ball':'Match completed'));if(l.innings===2&&l.target&&isLive)note=`Target: ${l.target} • Need ${Math.max(0,l.target-(l.runs||0))} runs`;const ownerBtns=owner?`<button class="btn-s" onclick="openScorer('${id}')" type="button">Score</button><button class="btn-s rose" onclick="openLiveCameraStudio('${id}')" type="button">Go Live</button><button class="btn-s sky" onclick="openEditMatchModal('${id}')" type="button">Edit</button><button class="btn-s gold" onclick="copyStr('${OVERLAY_PREFIX}${id}','TV Overlay URL copied!')" type="button">TV Overlay</button><button class="btn-s rose" onclick="deleteMatchById('${id}')" type="button">Delete</button>`:'';return`<article class="card ${isLive?'live-card':''}"><div class="card-head"><span>${(m.stage||'MATCH').toUpperCase()} • ${m.totalOvers||10} OV</span><span class="tag ${isLive?'live':'done'}">${isLive?'● LIVE':'FINAL'}</span></div><div class="team-line"><div class="team-left"><div class="monogram">${code2(info.a)}</div><span class="team-title">${info.a}${isLive&&info.curBat===info.a?'<span class="bat-star">★</span>':''}</span></div><div class="score-num">${info.scoreA}<div class="overs-txt">${info.oversA}</div></div></div><div class="team-line"><div class="team-left"><div class="monogram">${code2(info.b)}</div><span class="team-title">${info.b}${isLive&&info.curBat===info.b?'<span class="bat-star">★</span>':''}</span></div><div class="score-num">${info.scoreB}<div class="overs-txt">${info.oversB}</div></div></div><div class="card-foot"><span class="note-line">${note}</span><div class="actions"><button class="btn-s brand" onclick="openScorecard('${id}')" type="button">Scorecard</button>${ownerBtns}</div></div></article>`; }).join(''); }
 
-    function openScorecard(id){ const m=matches[id]||{},l=live[id]||{},info=getInningsScores(m,l); document.getElementById('scTitle').textContent=info.a+' vs '+info.b; document.getElementById('scBatTeam').textContent=(info.curBat||'TEAM').toUpperCase(); document.getElementById('scScore').textContent=`${l.runs||0}/${l.wickets||0}`; document.getElementById('scOvers').textContent=`${l.overs||0}.${l.balls||0} / ${m.totalOvers||10} Overs`; const totalBalls=(Number(l.overs||0)*6)+Number(l.balls||0),crr=totalBalls?(Number(l.runs||0)*6/totalBalls):0,projected=crr*Number(m.totalOvers||10); document.getElementById('scCrr').textContent=crr.toFixed(2); document.getElementById('scProjected').textContent=Math.round(projected); document.getElementById('scToss').textContent=m.tossText||''; document.getElementById('scChase').textContent=m.result||(l.innings===2&&l.target)?(m.result||`Target: ${l.target} • Need ${Math.max(0,l.target-(l.runs||0))} runs`):''; const innRows=[]; if(info.inn1Team)innRows.push(`<tr><td>1st Innings</td><td><strong>${info.inn1Team}</strong></td><td class="num">${info.inn1Score}</td><td class="num">${info.inn1Overs}</td></tr>`); innRows.push(`<tr><td>${(l.innings===2||info.inn1Team)?'2nd Innings':'1st Innings'}</td><td><strong>${info.curBat}</strong></td><td class="num">${info.curScore}</td><td class="num">${info.curOvers}</td></tr>`); document.getElementById('scInningsTable').innerHTML=innRows.join('');
+    function openScorecard(id){ const m=matches[id]||{},l=live[id]||{},info=getInningsScores(m,l); document.getElementById('scTitle').textContent=info.a+' vs '+info.b; document.getElementById('scBatTeam').textContent=(info.curBat||'TEAM').toUpperCase(); document.getElementById('scScore').textContent=`${l.runs||0}/${l.wickets||0}`; document.getElementById('scOvers').textContent=`${l.overs||0}.${l.balls||0} / ${m.totalOvers||10} Overs`; document.getElementById('scToss').textContent=m.tossText||''; document.getElementById('scChase').textContent=m.result||(l.innings===2&&l.target)?(m.result||`Target: ${l.target} • Need ${Math.max(0,l.target-(l.runs||0))} runs`):''; const innRows=[]; if(info.inn1Team)innRows.push(`<tr><td>1st Innings</td><td><strong>${info.inn1Team}</strong></td><td class="num">${info.inn1Score}</td><td class="num">${info.inn1Overs}</td></tr>`); innRows.push(`<tr><td>${(l.innings===2||info.inn1Team)?'2nd Innings':'1st Innings'}</td><td><strong>${info.curBat}</strong></td><td class="num">${info.curScore}</td><td class="num">${info.curOvers}</td></tr>`); document.getElementById('scInningsTable').innerHTML=innRows.join('');
       const teamBlocks=document.getElementById('scTeamBlocks'); teamBlocks.innerHTML=`<button class="btn-block brand" onclick="showTeamInnings('${id}','A')" type="button">${info.a}<br><small>${info.scoreA} ${info.oversA}</small></button><button class="btn-block mint" onclick="showTeamInnings('${id}','B')" type="button">${info.b}<br><small>${info.scoreB} ${info.oversB}</small></button>`;
       document.getElementById('scTeamInningsDetail').innerHTML='<div class=empty-state>Team A/B block par tap karein. Is match ka detailed batting/bowling data tabhi show hoga jab scorer ne player-wise stats save kiye hon.</div>'; document.getElementById('scCrease').innerHTML=`<strong>Striker:</strong> ${l.striker||'Player A'}<br><strong>Non-Striker:</strong> ${l.nonStriker||'Player B'}<br><strong>Bowler:</strong> ${l.bowler||'Bowler 1'}`; document.getElementById('scBalls').innerHTML=(l.recent||[]).map(b=>`<span class="ball-chip ${b==='4'?'b4':b==='6'?'b6':(b==='W'||b==='OUT')?'bw':(b==='WD'||b==='NB')?'be':''}">${b}</span>`).join(''); const yId=ytId(m.streamId||''),ytWrap=document.getElementById('scYtWrap'),ytFrame=document.getElementById('scYtFrame'); if(yId){ytWrap.style.display='block';ytFrame.src='https://www.youtube.com/embed/'+yId;}else{ytWrap.style.display='none';ytFrame.src='';} const fbWrap=document.getElementById('scFbWrap'),fbFrame=document.getElementById('scFbFrame'); if(m.fbStreamUrl){fbWrap.style.display='block';fbFrame.src=fbEmbed(m.fbStreamUrl);}else{fbWrap.style.display='none';fbFrame.src='';} document.getElementById('scNoStream').style.display=(!yId&&!m.fbStreamUrl)?'block':'none'; const owner=canManageMatch(m),box=document.getElementById('scOwnerActions'); box.style.display=owner?'block':'none'; if(owner){document.getElementById('scScoreBtn').onclick=()=>{closeModal('scorecardModal');openScorer(id);};document.getElementById('scGoLiveBtn').onclick=()=>{closeModal('scorecardModal');openLiveCameraStudio(id);};document.getElementById('scEditBtn').onclick=()=>{closeModal('scorecardModal');openEditMatchModal(id);};document.getElementById('scOverlayBtn').onclick=()=>copyStr(OVERLAY_PREFIX+id,'TV Overlay URL copied!');document.getElementById('scDeleteBtn').onclick=()=>deleteMatchById(id);} openModal('scorecardModal'); }
 
@@ -727,11 +717,15 @@
     function toggleAuth(){ if(!auth)return;if(user){if(confirm('Sign out?'))auth.signOut();return;}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(err=>{if(err.code==='auth/popup-blocked'||err.code==='auth/popup-closed-by-user'||err.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(p).catch(e=>alert(e.message));else alert(e.message);});}
     auth.getRedirectResult().catch(e=>{if(e&&e.message)alert(e.message);});
     auth.onAuthStateChanged(u=>{user=u;isSuperAdmin=Boolean(u&&SUPER_ADMIN_UID&&u.uid===SUPER_ADMIN_UID);document.getElementById('topAuthBtn').textContent=u?'Account':'Sign In';document.getElementById('accAuthBtn').textContent=u?'Sign Out':'Continue with Google';document.getElementById('accBadge').textContent=u?(isSuperAdmin?'SUPER ADMIN':'ORGANIZER'):'GUEST';document.getElementById('accName').textContent=u?(u.displayName||'Organizer'):'Not Signed In';document.getElementById('accEmail').textContent=u?(u.email||'Connected'):'Sign in with Google to unlock Organizer Tools';const av=document.getElementById('accAvatar');if(av)av.innerHTML=(u&&u.photoURL)?`<img src="${u.photoURL}" alt="Profile" style="width:100%;height:100%;object-fit:cover;display:block;" />`:(u?code2(u.displayName||'KV'):'KV');const ur=document.getElementById('accUidRow');if(ur){ur.style.display=u?'block':'none';ur.textContent=u?'UID: '+u.uid:'';}document.getElementById('orgHubWrap').style.display=u?'block':'none';if(!u)closeOrgPanel();document.getElementById('superAdminCard').style.display=isSuperAdmin?'block':'none';drawMatches();});
-    function syncAll(){ document.getElementById('connText').textContent='Syncing...';Promise.all([db.ref('matches').once('value'),db.ref('live').once('value'),db.ref('tournaments').once('value'),db.ref('teams').once('value')]).then(([m,l,t,tm])=>{matches=m.val()||{};live=l.val()||{};tours=t.val()||{};teams=tm.val()||{};document.getElementById('connText').textContent='Live Sync Active';drawMatches();drawTours();});}
-    db.ref('matches').on('value',s=>{matches=s.val()||{};document.getElementById('connText').textContent='Live Sync Active';drawMatches();});
-    db.ref('live').on('value',s=>{live=s.val()||{};drawMatches();});
-    db.ref('tournaments').on('value',s=>{tours=s.val()||{};drawTours();});
-    db.ref('teams').on('value',s=>{teams=s.val()||{};if(selectedTeamId)selectTeam(selectedTeamId);});
+    db.ref('.info/connected').on('value', snap => {
+      const online = snap.val() === true;
+      setConnectionState(online ? 'online' : 'offline', online ? '● Connected • Live Sync' : '○ Offline • Reconnecting');
+    });
+    function syncAll(){ setConnectionState('pending','Syncing match data…');Promise.all([db.ref('matches').once('value'),db.ref('live').once('value'),db.ref('tournaments').once('value'),db.ref('teams').once('value')]).then(([m,l,t,tm])=>{matches=m.val()||{};live=l.val()||{};tours=t.val()||{};teams=tm.val()||{};setConnectionState('online','● Connected • Live Sync');drawMatches();drawTours();}).catch(e=>{setConnectionState('offline','Sync error • '+(e.message||'Check connection / Firebase access'));console.error('KrikVerse sync error',e);});}
+    db.ref('matches').on('value',s=>{matches=s.val()||{};drawMatches();},e=>{setConnectionState('offline','Matches unavailable • '+e.message);console.error(e);});
+    db.ref('live').on('value',s=>{live=s.val()||{};drawMatches();},e=>{setConnectionState('offline','Live score unavailable • '+e.message);console.error(e);});
+    db.ref('tournaments').on('value',s=>{tours=s.val()||{};drawTours();},e=>{setConnectionState('offline','Tournament data unavailable • '+e.message);console.error(e);});
+    db.ref('teams').on('value',s=>{teams=s.val()||{};if(selectedTeamId)selectTeam(selectedTeamId);},e=>{setConnectionState('offline','Team data unavailable • '+e.message);console.error(e);});
   </script>
 </body>
 </html>
