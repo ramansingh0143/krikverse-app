@@ -178,333 +178,80 @@
     #camStudioModal.cam-immersive .modal-inner { padding: 0!important; overflow: hidden!important; }
     .cam-result, .cam-live-pill { display: none!important; }
 
-    /* Top Left Back & Top Right Rotate + REC */
     .cam-stage-top-controls {
-      position: absolute;
-      z-index: 12;
-      top: clamp(8px, 2.2%, 18px);
-      left: clamp(8px, 2%, 18px);
-      right: clamp(8px, 2%, 18px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
+      position: absolute; z-index: 12; top: clamp(8px, 2.2%, 18px); left: clamp(8px, 2%, 18px); right: clamp(8px, 2%, 18px);
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
     }
     .cam-stage-top-controls > * { pointer-events: auto; }
     .cam-top-right { display: flex; align-items: center; gap: clamp(6px, 1.4%, 12px); }
 
     .cam-icon-btn {
-      width: clamp(36px, 6.2vw, 50px);
-      height: clamp(36px, 6.2vw, 50px);
-      border-radius: 50%;
-      background: rgba(20, 22, 26, 0.84);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      padding: 0;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      backdrop-filter: blur(4px);
+      width: clamp(36px, 6.2vw, 50px); height: clamp(36px, 6.2vw, 50px); border-radius: 50%;
+      background: rgba(20, 22, 26, 0.84); border: 1.5px solid rgba(255, 255, 255, 0.25); color: #fff;
+      display: grid; place-items: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45); backdrop-filter: blur(4px);
     }
     .cam-icon-btn svg { width: 52%; height: 52%; display: block; }
 
     .cam-rotate-btn {
-      height: clamp(36px, 6.2vw, 50px);
-      padding: 0 clamp(10px, 2vw, 16px);
-      border-radius: 999px;
-      background: rgba(20, 22, 26, 0.9);
-      border: 3px solid #639bff;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      backdrop-filter: blur(4px);
+      height: clamp(36px, 6.2vw, 50px); padding: 0 clamp(10px, 2vw, 16px); border-radius: 999px;
+      background: rgba(20, 22, 26, 0.9); border: 3px solid #639bff; color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45); backdrop-filter: blur(4px);
     }
     .cam-rotate-btn svg { width: clamp(24px, 4.2vw, 34px); height: clamp(24px, 4.2vw, 34px); display: block; }
 
     .cam-rec-btn {
-      height: clamp(36px, 6.2vw, 50px);
-      min-width: clamp(58px, 8.5vw, 76px);
-      padding: 0 clamp(10px, 1.8vw, 14px);
-      border-radius: 999px;
-      background: rgba(20, 22, 26, 0.88);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-family: inherit;
-      font-size: clamp(11px, 1.8vw, 15px);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      backdrop-filter: blur(4px);
+      height: clamp(36px, 6.2vw, 50px); min-width: clamp(58px, 8.5vw, 76px); padding: 0 clamp(10px, 1.8vw, 14px); border-radius: 999px;
+      background: rgba(20, 22, 26, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.2); color: #fff;
+      font-family: inherit; font-size: clamp(11px, 1.8vw, 15px); font-weight: 800; letter-spacing: 0.4px;
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45); backdrop-filter: blur(4px);
     }
-    .cam-rec-dot {
-      width: clamp(8px, 1.3vw, 12px);
-      height: clamp(8px, 1.3vw, 12px);
-      border-radius: 50%;
-      background: #ff2b2b;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .cam-rec-dot { width: clamp(8px, 1.3vw, 12px); height: clamp(8px, 1.3vw, 12px); border-radius: 50%; background: #ff2b2b; display: inline-block; flex-shrink: 0; }
     .cam-rec-btn.recording { background: rgba(210, 24, 24, 0.92); border-color: #ff9d9d; }
     .cam-rec-btn.recording .cam-rec-dot { background: #fff; animation: recPulse 1s infinite; }
     @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    /* Right-side Middle Stacked Camera & Flip Buttons */
     .cam-side-dock {
-      position: absolute;
-      z-index: 12;
-      right: clamp(8px, 2%, 18px);
-      top: 50%;
-      transform: translateY(-44%);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(8px, 2vh, 14px);
+      position: absolute; z-index: 12; right: clamp(8px, 2%, 18px); top: 50%; transform: translateY(-44%);
+      display: flex; flex-direction: column; gap: clamp(8px, 2vh, 14px);
     }
     .cam-side-btn {
-      width: clamp(42px, 7.2vw, 62px);
-      height: clamp(42px, 7.2vw, 62px);
-      border-radius: 50%;
-      background: rgba(20, 22, 26, 0.84);
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      padding: 0;
-      cursor: pointer;
-      box-shadow: 0 5px 16px rgba(0,0,0,0.5);
-      backdrop-filter: blur(4px);
+      width: clamp(42px, 7.2vw, 62px); height: clamp(42px, 7.2vw, 62px); border-radius: 50%;
+      background: rgba(20, 22, 26, 0.84); border: 2px solid rgba(255, 255, 255, 0.72); color: #fff;
+      display: grid; place-items: center; padding: 0; cursor: pointer; box-shadow: 0 5px 16px rgba(0,0,0,0.5); backdrop-filter: blur(4px);
     }
     .cam-side-btn svg { width: 52%; height: 52%; display: block; }
     .cam-side-btn:active, .cam-icon-btn:active, .cam-rotate-btn:active, .cam-rec-btn:active { transform: scale(0.94); }
 
-    /* Bottom TV Broadcast Score Bar */
-    .kv-hud-wrap {
-      position: absolute;
-      z-index: 11;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      pointer-events: none;
-      font-family: 'Outfit', system-ui, sans-serif;
-    }
-    .kv-hud-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.38fr) minmax(0, 1.05fr);
-      align-items: end;
-      width: 100%;
-      position: relative;
-      border-bottom: clamp(3px, 0.7vh, 5px) solid #f59e0b;
-      background: transparent;
-    }
-
-    /* Left Blue Wing */
-    .kv-hud-left {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: clamp(6px, 1.3vw, 12px);
-      padding: clamp(5px, 1.1vh, 10px) clamp(18px, 3vw, 32px) clamp(5px, 1.1vh, 10px) clamp(8px, 1.4vw, 16px);
-      background: linear-gradient(180deg, #0077ff 0%, #0047b3 32%, #001f5c 100%);
-      border-top: 2px solid #59b3ff;
-      clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
-      min-height: clamp(46px, 12vh, 84px);
-      z-index: 3;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.45);
-    }
-    .kv-shield-badge {
-      width: clamp(30px, 5vw, 52px);
-      height: clamp(34px, 5.6vw, 58px);
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-    }
+    .kv-hud-wrap { position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; font-family: 'Outfit', system-ui, sans-serif; }
+    .kv-hud-main { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.38fr) minmax(0, 1.05fr); align-items: end; width: 100%; position: relative; border-bottom: clamp(3px, 0.7vh, 5px) solid #f59e0b; background: transparent; }
+    .kv-hud-left { position: relative; display: flex; align-items: center; gap: clamp(6px, 1.3vw, 12px); padding: clamp(5px, 1.1vh, 10px) clamp(18px, 3vw, 32px) clamp(5px, 1.1vh, 10px) clamp(8px, 1.4vw, 16px); background: linear-gradient(180deg, #0077ff 0%, #0047b3 32%, #001f5c 100%); border-top: 2px solid #59b3ff; clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%); min-height: clamp(46px, 12vh, 84px); z-index: 3; box-shadow: 0 -2px 10px rgba(0,0,0,0.45); }
+    .kv-shield-badge { width: clamp(30px, 5vw, 52px); height: clamp(34px, 5.6vw, 58px); flex-shrink: 0; display: grid; place-items: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
     .kv-shield-badge svg { width: 100%; height: 100%; display: block; }
     .kv-left-info { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-    .kv-team-a {
-      font-size: clamp(11px, 2.2vw, 22px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.05;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    }
-    .kv-score-row {
-      display: flex;
-      align-items: baseline;
-      gap: clamp(4px, 0.9vw, 10px);
-      margin-top: 1px;
-      white-space: nowrap;
-    }
-    .kv-score-big {
-      font-size: clamp(16px, 3.6vw, 36px);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.65);
-    }
-    .kv-score-sep {
-      width: 1.5px;
-      height: clamp(12px, 2.2vw, 24px);
-      background: rgba(255,255,255,0.65);
-      display: inline-block;
-      align-self: center;
-    }
-    .kv-overs-txt {
-      font-size: clamp(9px, 1.5vw, 16px);
-      font-weight: 700;
-      color: #eef6ff;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Center Dark Batters Strip + White Over Pill */
-    .kv-hud-center {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      margin: 0 -14%;
-      padding-bottom: clamp(2px, 0.5vh, 4px);
-      z-index: 2;
-    }
-    .kv-batters-bar {
-      width: 100%;
-      background: linear-gradient(180deg, #0b1628 0%, #050a14 100%);
-      border-top: 2px solid #2b8dff;
-      border-bottom: 1.5px solid #c92828;
-      padding: clamp(3px, 0.8vh, 8px) clamp(14px, 3vw, 28px);
-      text-align: center;
-      font-size: clamp(8.5px, 1.55vw, 16px);
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kv-batters-bar .kv-star { color: #ffd43b; font-weight: 900; }
-    .kv-batters-bar .kv-run-hl { color: #ffd43b; font-weight: 900; }
+    .kv-team-a { font-size: clamp(11px, 2.2vw, 22px); font-weight: 800; color: #fff; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    .kv-score-row { display: flex; align-items: baseline; gap: clamp(4px, 0.9vw, 10px); margin-top: 1px; white-space: nowrap; }
+    .kv-score-big { font-size: clamp(16px, 3.6vw, 36px); font-weight: 900; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px rgba(0,0,0,0.65); }
+    .kv-score-sep { width: 1.5px; height: clamp(12px, 2.2vw, 24px); background: rgba(255,255,255,0.65); display: inline-block; align-self: center; }
+    .kv-overs-txt { font-size: clamp(9px, 1.5vw, 16px); font-weight: 700; color: #eef6ff; line-height: 1; font-variant-numeric: tabular-nums; }
+    .kv-hud-center { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin: 0 -14%; padding-bottom: clamp(2px, 0.5vh, 4px); z-index: 2; }
+    .kv-batters-bar { width: 100%; background: linear-gradient(180deg, #0b1628 0%, #050a14 100%); border-top: 2px solid #2b8dff; border-bottom: 1.5px solid #c92828; padding: clamp(3px, 0.8vh, 8px) clamp(14px, 3vw, 28px); text-align: center; font-size: clamp(8.5px, 1.55vw, 16px); font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kv-batters-bar .kv-star, .kv-batters-bar .kv-run-hl { color: #ffd43b; font-weight: 900; }
     .kv-batters-bar .kv-pipe { color: rgba(255,255,255,0.5); margin: 0 clamp(4px, 0.8vw, 10px); }
-
-    .kv-over-pill-wrap {
-      position: relative;
-      z-index: 5;
-      margin-top: clamp(2px, 0.4vh, 4px);
-      margin-bottom: calc(-1 * clamp(6px, 1.2vh, 10px));
-    }
-    .kv-over-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(3px, 0.6vw, 7px);
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      border-radius: 999px;
-      padding: clamp(2px, 0.5vh, 5px) clamp(8px, 1.6vw, 16px);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
-      border: 1px solid #fff;
-    }
-    .kv-over-lbl {
-      font-size: clamp(8.5px, 1.4vw, 14px);
-      font-weight: 800;
-      color: #0f172a;
-      margin-right: 2px;
-    }
-    .kv-over-ball {
-      width: clamp(14px, 2.2vw, 24px);
-      height: clamp(14px, 2.2vw, 24px);
-      border-radius: 50%;
-      background: #cbd5e1;
-      color: #0f172a;
-      font-size: clamp(7.5px, 1.2vw, 13px);
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      line-height: 1;
-    }
+    .kv-over-pill-wrap { position: relative; z-index: 5; margin-top: clamp(2px, 0.4vh, 4px); margin-bottom: calc(-1 * clamp(6px, 1.2vh, 10px)); }
+    .kv-over-pill { display: inline-flex; align-items: center; gap: clamp(3px, 0.6vw, 7px); background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 999px; padding: clamp(2px, 0.5vh, 5px) clamp(8px, 1.6vw, 16px); box-shadow: 0 3px 10px rgba(0,0,0,0.45); border: 1px solid #fff; }
+    .kv-over-lbl { font-size: clamp(8.5px, 1.4vw, 14px); font-weight: 800; color: #0f172a; margin-right: 2px; }
+    .kv-over-ball { width: clamp(14px, 2.2vw, 24px); height: clamp(14px, 2.2vw, 24px); border-radius: 50%; background: #cbd5e1; color: #0f172a; font-size: clamp(7.5px, 1.2vw, 13px); font-weight: 900; display: grid; place-items: center; line-height: 1; }
     .kv-over-ball.is-w { background: #e11d1d; color: #fff; }
     .kv-over-ball.is-4 { background: #0f766e; color: #fff; }
     .kv-over-ball.is-6 { background: #1d4ed8; color: #fff; }
-
-    /* Right Maroon/Red Wing */
-    .kv-hud-right {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: center;
-      padding: clamp(5px, 1.1vh, 10px) clamp(8px, 1.6vw, 18px) clamp(5px, 1.1vh, 10px) clamp(18px, 3vw, 32px);
-      background: linear-gradient(180deg, #b81d13 0%, #7a0f0a 35%, #3d0604 100%);
-      border-top: 2px solid #ff5e2b;
-      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
-      min-height: clamp(46px, 12vh, 84px);
-      z-index: 3;
-      text-align: right;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.45);
-    }
-    .kv-team-b {
-      font-size: clamp(12px, 2.3vw, 24px);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.05;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    }
-    .kv-bowler-line {
-      font-size: clamp(8.5px, 1.45vw, 15px);
-      font-weight: 700;
-      color: #ffe8e6;
-      line-height: 1.15;
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    .kv-bowler-figs {
-      font-size: clamp(8.5px, 1.4vw, 14.5px);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      margin-top: 1px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Portrait compact adjustment */
-    .cam-stage.portrait .kv-hud-main {
-      grid-template-columns: 1fr 1fr;
-    }
-    .cam-stage.portrait .kv-hud-center {
-      grid-column: 1 / -1;
-      order: -1;
-      margin: 0;
-    }
-    .cam-stage.portrait .kv-hud-left,
-    .cam-stage.portrait .kv-hud-right {
-      clip-path: none;
-      padding: 6px 8px;
-      min-height: 48px;
-    }
-    .cam-stage.portrait .kv-over-pill-wrap {
-      margin-bottom: 4px;
-    }
+    .kv-hud-right { position: relative; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: clamp(5px, 1.1vh, 10px) clamp(8px, 1.6vw, 18px) clamp(5px, 1.1vh, 10px) clamp(18px, 3vw, 32px); background: linear-gradient(180deg, #b81d13 0%, #7a0f0a 35%, #3d0604 100%); border-top: 2px solid #ff5e2b; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); min-height: clamp(46px, 12vh, 84px); z-index: 3; text-align: right; box-shadow: 0 -2px 10px rgba(0,0,0,0.45); }
+    .kv-team-b { font-size: clamp(12px, 2.3vw, 24px); font-weight: 900; color: #fff; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    .kv-bowler-line { font-size: clamp(8.5px, 1.45vw, 15px); font-weight: 700; color: #ffe8e6; line-height: 1.15; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .kv-bowler-figs { font-size: clamp(8.5px, 1.4vw, 14.5px); font-weight: 700; color: #fff; line-height: 1.15; margin-top: 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cam-stage.portrait .kv-hud-main { grid-template-columns: 1fr 1fr; }
+    .cam-stage.portrait .kv-hud-center { grid-column: 1 / -1; order: -1; margin: 0; }
+    .cam-stage.portrait .kv-hud-left, .cam-stage.portrait .kv-hud-right { clip-path: none; padding: 6px 8px; min-height: 48px; }
+    .cam-stage.portrait .kv-over-pill-wrap { margin-bottom: 4px; }
 
     .scorer-full { position: fixed; inset: 0; z-index: 150; background: #0b0f17; display: none; flex-direction: column; overflow: hidden; }
     .scorer-full.open { display: flex; }
@@ -768,7 +515,6 @@
         <div class="cam-live-pill" id="camLiveBadge" style="display:none;"></div>
         <div class="cam-result" id="camAspectBadge"></div>
 
-        <!-- Top Controls: Back (Left) | Rotate + REC (Right) -->
         <div class="cam-stage-top-controls">
           <button class="cam-icon-btn" onclick="camBack()" type="button" aria-label="Back" title="Back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -790,7 +536,6 @@
           </div>
         </div>
 
-        <!-- Right Middle Controls: Camera + Flip -->
         <div class="cam-side-dock">
           <button class="cam-side-btn" onclick="startCameraFeed()" type="button" aria-label="Start Camera" title="Camera">
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -807,10 +552,8 @@
           </button>
         </div>
 
-        <!-- Bottom Broadcast Scoreboard -->
         <div class="kv-hud-wrap">
           <div class="kv-hud-main">
-            <!-- Left Blue Wing -->
             <div class="kv-hud-left">
               <div class="kv-shield-badge" aria-hidden="true">
                 <svg viewBox="0 0 64 72">
@@ -831,7 +574,6 @@
               </div>
             </div>
 
-            <!-- Center Batters + White Over Pill -->
             <div class="kv-hud-center">
               <div class="kv-batters-bar" id="camHudBat">
                 <span class="kv-star">*</span>Striker <span class="kv-run-hl">0</span> (0)<span class="kv-pipe">|</span>Non-Striker <span class="kv-run-hl">0</span> (0)
@@ -844,7 +586,6 @@
               </div>
             </div>
 
-            <!-- Right Red Wing -->
             <div class="kv-hud-right">
               <div class="kv-team-b" id="camHudBowlTeam">Team B</div>
               <div class="kv-bowler-line" id="camHudBowlerName">Bowler: Bowler Name</div>
@@ -941,7 +682,13 @@
     let matches = {}, live = {}, tours = {}, teams = {};
     let selectedTeamId = null, featuredMatchId = null, editingMatchId = null, pickingRole = 'striker';
     let srId = null, srPrivate = false, srHist = [];
-    let sr = { teamA:'Team A', teamB:'Team B', battingTeam:'Team A', maxOvers:1, runs:0, wickets:0, overs:0, balls:0, innings:1, target:null, innings1:null, striker:'Player A', nonStriker:'Player B', bowler:'Bowler 1', recent:[] };
+    let sr = {
+      teamA:'Team A', teamB:'Team B', battingTeam:'Team A', maxOvers:1,
+      runs:0, wickets:0, overs:0, balls:0, innings:1, target:null,
+      innings1:null, inningsDetails:{},
+      striker:'Player A', nonStriker:'Player B', bowler:'Bowler 1',
+      recent:[], batterStats:{}, bowlerStats:{}, fow:[]
+    };
     let lastTossData = null;
     let camStream = null, camFacing = 'environment', camPortrait = false, camRecorder = null, camChunks = [];
 
@@ -958,6 +705,28 @@
     function ytId(raw){ if(!raw)return''; const m=raw.trim().match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/); return(m&&m[1])?m[1]:raw.trim(); }
     function fbEmbed(raw){ return raw?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(raw.trim())+'&show_text=false&autoplay=0':''; }
     function canManageMatch(m){ return Boolean(user&&m&&(isSuperAdmin||(m.createdBy&&m.createdBy===user.uid))); }
+
+    function ensurePlayerStats() {
+      if (!sr.batterStats) sr.batterStats = {};
+      if (!sr.bowlerStats) sr.bowlerStats = {};
+      if (!sr.fow) sr.fow = [];
+      if (!sr.inningsDetails) sr.inningsDetails = {};
+      if (sr.striker && !sr.batterStats[sr.striker]) sr.batterStats[sr.striker] = { name: sr.striker, runs:0, balls:0, fours:0, sixes:0, out:false, dismissal:'not out' };
+      if (sr.nonStriker && !sr.batterStats[sr.nonStriker]) sr.batterStats[sr.nonStriker] = { name: sr.nonStriker, runs:0, balls:0, fours:0, sixes:0, out:false, dismissal:'not out' };
+      if (sr.bowler && !sr.bowlerStats[sr.bowler]) sr.bowlerStats[sr.bowler] = { name: sr.bowler, overs:0, balls:0, runs:0, wickets:0 };
+    }
+    function saveUndoSnapshot() {
+      srHist.push(JSON.parse(JSON.stringify(sr)));
+      if (srHist.length > 50) srHist.shift();
+      try { localStorage.setItem('kv_undo_' + srId, JSON.stringify(srHist)); } catch(e) {}
+    }
+    function loadUndoHistory(id) {
+      try { const saved = localStorage.getItem('kv_undo_' + id); srHist = saved ? JSON.parse(saved) : []; } catch(e) { srHist = []; }
+    }
+    function buildCurrentInningsDetail() {
+      ensurePlayerStats();
+      return { team: sr.battingTeam, runs: sr.runs, wickets: sr.wickets, overs: sr.overs, balls: sr.balls, batsmen: Object.values(sr.batterStats), bowlers: Object.values(sr.bowlerStats), fow: sr.fow.slice() };
+    }
 
     function flipTossCoiner() {
       const coin = document.getElementById('tcCoin'), btn = document.getElementById('tcFlipBtn'), res = document.getElementById('tcResultText');
@@ -1008,28 +777,31 @@
       renderChips('pickSquadChips', squad, name => { document.getElementById('pickCustomInput').value = name; });
       openModal('playerPickSheet');
     }
-    function applyPickedPlayer() { const val = (document.getElementById('pickCustomInput').value || '').trim(); if (val) { sr[pickingRole] = val; pushScorer(); } closeSheet('playerPickSheet'); }
+    function applyPickedPlayer() { const val = (document.getElementById('pickCustomInput').value || '').trim(); if (val) { saveUndoSnapshot(); sr[pickingRole] = val; ensurePlayerStats(); pushScorer(); } closeSheet('playerPickSheet'); }
 
     function makeMatchResult(){
       const first=sr.innings1||null;
-      if(!first)return {winner:null,result:'Match completed — innings score unavailable'};
+      if(!first)return {winner:null,result:'Match completed'};
       const firstRuns=Number(first.runs)||0, chaseRuns=Number(sr.runs)||0, target=Number(sr.target)||firstRuns+1;
       const firstTeam=first.battingTeam||((sr.battingTeam===sr.teamA)?sr.teamB:sr.teamA), chaseTeam=sr.battingTeam;
       let winner=null,result='Match Tied';
       if(chaseRuns>=target){winner=chaseTeam;const wicketsLeft=Math.max(0,10-(Number(sr.wickets)||0));result=`${winner} won by ${wicketsLeft} wicket${wicketsLeft===1?'':'s'}`;}
-      else if(chaseRuns<firstRuns){winner=firstTeam;const margin=firstRuns-chaseRuns;result=`${winner} won by ${margin} run${margin===1?'':'s'}`;}
+      else if(chaseRuns===firstRuns){winner='TIE';result='Match Tied';}
+      else{winner=firstTeam;const margin=firstRuns-chaseRuns;result=`${winner} won by ${margin} run${margin===1?'':'s'}`;}
       const firstScore=`${firstRuns}/${first.wickets||0} (${first.overs||0}.${first.balls||0} ov)`,secondScore=`${chaseRuns}/${sr.wickets||0} (${sr.overs||0}.${sr.balls||0} ov)`;
       return {winner,result,firstTeam,firstScore,chaseTeam,secondScore,target};
     }
     function saveMatchComplete(){
       if(srPrivate||!srId||!user)return;
+      sr.inningsDetails[sr.battingTeam] = buildCurrentInningsDetail();
       const r=makeMatchResult();
       const scoreA=sr.teamA===r.firstTeam?r.firstScore:r.secondScore, scoreB=sr.teamB===r.firstTeam?r.firstScore:r.secondScore;
-      db.ref('matches/'+srId).update({status:'completed',winner:r.winner||'',result:r.result||'Match completed',finalScoreA:scoreA||'',finalScoreB:scoreB||''}).then(()=>db.ref('live/'+srId).update({status:'completed',result:r.result,winner:r.winner||'',finalScoreA:scoreA||'',finalScoreB:scoreB||''}));
+      db.ref('matches/'+srId).update({status:'completed',winner:r.winner||'',result:r.result||'Match completed',finalScoreA:scoreA||'',finalScoreB:scoreB||'',inningsDetails:sr.inningsDetails}).then(()=>db.ref('live/'+srId).update({status:'completed',result:r.result,winner:r.winner||'',finalScoreA:scoreA||'',finalScoreB:scoreB||'',inningsDetails:sr.inningsDetails}));
       alert(r.result+'\n'+(r.firstTeam||'1st innings')+': '+(r.firstScore||'—')+'\n'+(r.chaseTeam||'2nd innings')+': '+(r.secondScore||'—'));
     }
     function checkAutoInningsTransition() {
-      if (sr.innings === 1 && sr.overs >= sr.maxOvers) {
+      if (sr.innings === 1 && (sr.overs >= sr.maxOvers || sr.wickets >= 10)) {
+        sr.inningsDetails[sr.battingTeam] = buildCurrentInningsDetail();
         sr.innings1 = { battingTeam:sr.battingTeam, runs:sr.runs, wickets:sr.wickets, overs:sr.overs, balls:sr.balls };
         sr.target = sr.runs + 1;
         const nextBat = (sr.battingTeam === sr.teamA) ? sr.teamB : sr.teamA, nextBowl = sr.battingTeam;
@@ -1039,17 +811,21 @@
         renderChips('inn2BowlerChips', getSquadByTeamName(nextBowl), n => { document.getElementById('inn2BowlerInp').value = n; });
         openModal('autoInn2Sheet'); return;
       }
-      if (sr.innings === 2 && sr.target && sr.runs >= sr.target) {
-        saveMatchComplete(); closeScorerFull();
+      if (sr.innings === 2) {
+        if (sr.target && sr.runs >= sr.target) { saveMatchComplete(); closeScorerFull(); return; }
+        if (sr.overs >= sr.maxOvers || sr.wickets >= 10) { saveMatchComplete(); closeScorerFull(); return; }
       }
     }
     function confirmAutoSecondInnings() {
-      srHist.push(JSON.parse(JSON.stringify(sr)));
+      saveUndoSnapshot();
+      sr.inningsDetails[sr.battingTeam] = buildCurrentInningsDetail();
       sr.innings = 2; sr.battingTeam = (sr.battingTeam === sr.teamA) ? sr.teamB : sr.teamA;
       sr.runs = 0; sr.wickets = 0; sr.overs = 0; sr.balls = 0; sr.recent = [];
+      sr.batterStats = {}; sr.bowlerStats = {}; sr.fow = [];
       sr.striker = (document.getElementById('inn2StrikerInp').value || '').trim() || 'Player A';
       sr.nonStriker = (document.getElementById('inn2NonStrikerInp').value || '').trim() || 'Player B';
       sr.bowler = (document.getElementById('inn2BowlerInp').value || '').trim() || 'Bowler 1';
+      ensurePlayerStats();
       closeSheet('autoInn2Sheet'); pushScorer();
     }
 
@@ -1058,36 +834,23 @@
       const sel=document.getElementById('camMatchSelect'),mine=Object.keys(matches).filter(id=>canManageMatch(matches[id]));
       sel.innerHTML=mine.length?mine.map(id=>`<option value="${id}">${matches[id].teamA} vs ${matches[id].teamB}</option>`).join(''):'<option value="">No matches created by you</option>';
       if(preferredId&&mine.indexOf(preferredId)!==-1)sel.value=preferredId;
-      syncCamHud();
-      openModal('camStudioModal');
-      startCameraFeed();
+      syncCamHud(); openModal('camStudioModal'); startCameraFeed();
     }
     function syncCamHud(){
-      const id=document.getElementById('camMatchSelect').value,
-            m=matches[id]||{},
-            l=live[id]||{},
-            bat=(l.battingTeam||m.teamA||'Team A'),
-            bowl=(bat===m.teamA?(m.teamB||'Team B'):(m.teamA||'Team A')),
+      const id=document.getElementById('camMatchSelect').value, m=matches[id]||{}, l=live[id]||{},
+            bat=(l.battingTeam||m.teamA||'Team A'), bowl=(bat===m.teamA?(m.teamB||'Team B'):(m.teamA||'Team A')),
             ov=`${l.overs||0}.${l.balls||0}/${m.totalOvers||4} Overs`,
-            bs=l.batterStats||l.battingStats||{},
-            str=bs[l.striker]||{},
-            nstr=bs[l.nonStriker]||{},
-            bowlStats=l.bowlerStats||{},
-            bw=bowlStats[l.bowler]||{};
-
+            bs=l.batterStats||l.battingStats||{}, str=bs[l.striker]||{}, nstr=bs[l.nonStriker]||{},
+            bowlStats=l.bowlerStats||{}, bw=bowlStats[l.bowler]||{};
       document.getElementById('camHudTeam').textContent = bat;
       document.getElementById('camHudBowlTeam').textContent = bowl;
       document.getElementById('camHudScore').textContent = `${l.runs||0}/${l.wickets||0}`;
       document.getElementById('camHudOv').textContent = ov;
-
       const sName = l.striker || 'Striker', sR = str.runs || 0, sB = str.balls || 0;
       const nName = l.nonStriker || 'Non-Striker', nR = nstr.runs || 0, nB = nstr.balls || 0;
-      document.getElementById('camHudBat').innerHTML =
-        `<span class="kv-star">*</span>${sName} <span class="kv-run-hl">${sR}</span> (${sB})<span class="kv-pipe">|</span>${nName} <span class="kv-run-hl">${nR}</span> (${nB})`;
-
+      document.getElementById('camHudBat').innerHTML = `<span class="kv-star">*</span>${sName} <span class="kv-run-hl">${sR}</span> (${sB})<span class="kv-pipe">|</span>${nName} <span class="kv-run-hl">${nR}</span> (${nB})`;
       document.getElementById('camHudBowlerName').textContent = `Bowler: ${l.bowler || 'Bowler Name'}`;
-      document.getElementById('camHudBowl').textContent = `${bw.overs||`${l.bowlerOvers||0}.${l.bowlerBalls||0}`} Ov | ${bw.runs||l.bowlerRuns||0} Runs | ${bw.wickets||l.bowlerWickets||0} Wkt`;
-
+      document.getElementById('camHudBowl').textContent = `${bw.overs!==undefined?bw.overs+'.'+(bw.balls||0):`${l.bowlerOvers||0}.${l.bowlerBalls||0}`} Ov | ${bw.runs||l.bowlerRuns||0} Runs | ${bw.wickets||l.bowlerWickets||0} Wkt`;
       const recent = (l.recent || l.overBalls || []).slice(-6);
       const pill = document.getElementById('camHudOverDetail');
       if (recent.length) {
@@ -1099,111 +862,24 @@
       } else {
         pill.innerHTML = `<span class="kv-over-lbl">Over:</span><span class="kv-over-ball">0</span>`;
       }
-
       document.getElementById('camYtInput').value = m.streamId || '';
       document.getElementById('camFbInput').value = m.fbStreamUrl || '';
     }
-    function startCameraFeed(){
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Camera unsupported.');
-      stopCameraFeed();
-      navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true}).then(stream=>{
-        camStream=stream;
-        const v=document.getElementById('camVideo');
-        v.srcObject=stream;
-        v.onloadedmetadata=()=>{
-          const portrait=v.videoHeight>v.videoWidth;
-          camPortrait=portrait;
-          document.getElementById('camStage').classList.toggle('portrait',portrait);
-        };
-        document.getElementById('camLiveBadge').style.display='block';
-      }).catch(e=>alert('Camera error: '+e.message));
-    }
-    function stopCameraFeed(){
-      if(camRecorder&&camRecorder.state!=='inactive'){try{camRecorder.stop();}catch(e){}}
-      if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
-      document.getElementById('camLiveBadge').style.display='none';
-    }
-    function closeCamStudio(){
-      stopCameraFeed();
-      exitCamFullscreen();
-      document.getElementById('camStudioModal').classList.remove('cam-immersive');
-      closeModal('camStudioModal');
-    }
-    function camBack(){
-      if(document.getElementById('camStage').classList.contains('cam-fullscreen'))camMinimize();
-      else closeCamStudio();
-    }
-    function camMinimize(){
-      const st=document.getElementById('camStage');
-      st.classList.remove('cam-fullscreen');
-      document.getElementById('camStudioModal').classList.remove('cam-immersive');
-      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-      if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-    }
-    async function toggleCamDisplayMode(){
-      const st=document.getElementById('camStage');
-      if(st.classList.contains('cam-fullscreen')){
-        camMinimize();
-      } else {
-        camPortrait=!camPortrait;
-        st.classList.toggle('portrait',camPortrait);
-        try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){}
-        await camMaximize();
-      }
-    }
-    async function camMaximize(){
-      const st=document.getElementById('camStage');
-      st.classList.add('cam-fullscreen');
-      document.getElementById('camStudioModal').classList.add('cam-immersive');
-      try{
-        if(!document.fullscreenElement)await st.requestFullscreen();
-        if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');
-      }catch(e){}
-    }
-    function exitCamFullscreen(){
-      const st=document.getElementById('camStage');
-      st.classList.remove('cam-fullscreen');
-      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-      if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-    }
-    function flipCameraFacing(){
-      camFacing=(camFacing==='environment')?'user':'environment';
-      startCameraFeed();
-    }
-    function toggleCamRecord(){
-      const btn=document.getElementById('camRecBtn'), lbl=document.getElementById('camRecText');
-      if(!camStream)return alert('Start camera first.');
-      if(!camRecorder||camRecorder.state==='inactive'){
-        camChunks=[];
-        try{camRecorder=new MediaRecorder(camStream);}catch(e){return alert('Record unsupported.');}
-        camRecorder.ondataavailable=e=>{if(e.data.size)camChunks.push(e.data);};
-        camRecorder.onstop=()=>{
-          const a=document.createElement('a');
-          a.href=URL.createObjectURL(new Blob(camChunks,{type:'video/webm'}));
-          a.download='KrikVerse-Live.webm';
-          a.click();
-        };
-        camRecorder.start();
-        btn.classList.add('recording');
-        if(lbl)lbl.textContent='STOP';
-      } else {
-        camRecorder.stop();
-        btn.classList.remove('recording');
-        if(lbl)lbl.textContent='REC';
-      }
-    }
-    function saveCamLinks(){
-      const id=document.getElementById('camMatchSelect').value;
-      if(!id||!canManageMatch(matches[id]))return;
-      db.ref('matches/'+id).update({streamId:ytId(document.getElementById('camYtInput').value),fbStreamUrl:document.getElementById('camFbInput').value.trim()}).then(()=>alert('Stream links saved!'));
-    }
-    function copyCamOverlay(){
-      const id=document.getElementById('camMatchSelect').value;
-      if(id)copyStr(OVERLAY_PREFIX+id,'TV Overlay URL copied!');
-    }
+    function startCameraFeed(){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Camera unsupported.'); stopCameraFeed(); navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true}).then(stream=>{camStream=stream;const v=document.getElementById('camVideo');v.srcObject=stream;v.onloadedmetadata=()=>{const portrait=v.videoHeight>v.videoWidth;camPortrait=portrait;document.getElementById('camStage').classList.toggle('portrait',portrait);};document.getElementById('camLiveBadge').style.display='block';}).catch(e=>alert('Camera error: '+e.message)); }
+    function stopCameraFeed(){ if(camRecorder&&camRecorder.state!=='inactive'){try{camRecorder.stop();}catch(e){}} if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;} document.getElementById('camLiveBadge').style.display='none'; }
+    function closeCamStudio(){ stopCameraFeed(); exitCamFullscreen(); document.getElementById('camStudioModal').classList.remove('cam-immersive'); closeModal('camStudioModal'); }
+    function camBack(){ if(document.getElementById('camStage').classList.contains('cam-fullscreen'))camMinimize(); else closeCamStudio(); }
+    function camMinimize(){ const st=document.getElementById('camStage'); st.classList.remove('cam-fullscreen'); document.getElementById('camStudioModal').classList.remove('cam-immersive'); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock(); }
+    async function toggleCamDisplayMode(){ const st=document.getElementById('camStage'); if(st.classList.contains('cam-fullscreen')){camMinimize();}else{camPortrait=!camPortrait;st.classList.toggle('portrait',camPortrait);try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){} await camMaximize();} }
+    async function camMaximize(){ const st=document.getElementById('camStage'); st.classList.add('cam-fullscreen'); document.getElementById('camStudioModal').classList.add('cam-immersive'); try{if(!document.fullscreenElement)await st.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){} }
+    function exitCamFullscreen(){ const st=document.getElementById('camStage'); st.classList.remove('cam-fullscreen'); if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock(); }
+    function flipCameraFacing(){ camFacing=(camFacing==='environment')?'user':'environment'; startCameraFeed(); }
+    function toggleCamRecord(){ const btn=document.getElementById('camRecBtn'), lbl=document.getElementById('camRecText'); if(!camStream)return alert('Start camera first.'); if(!camRecorder||camRecorder.state==='inactive'){camChunks=[];try{camRecorder=new MediaRecorder(camStream);}catch(e){return alert('Record unsupported.');}camRecorder.ondataavailable=e=>{if(e.data.size)camChunks.push(e.data);};camRecorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(camChunks,{type:'video/webm'}));a.download='KrikVerse-Live.webm';a.click();};camRecorder.start();btn.classList.add('recording');if(lbl)lbl.textContent='STOP';}else{camRecorder.stop();btn.classList.remove('recording');if(lbl)lbl.textContent='REC';} }
+    function saveCamLinks(){ const id=document.getElementById('camMatchSelect').value; if(!id||!canManageMatch(matches[id]))return; db.ref('matches/'+id).update({streamId:ytId(document.getElementById('camYtInput').value),fbStreamUrl:document.getElementById('camFbInput').value.trim()}).then(()=>alert('Stream links saved!')); }
+    function copyCamOverlay(){ const id=document.getElementById('camMatchSelect').value; if(id)copyStr(OVERLAY_PREFIX+id,'TV Overlay URL copied!'); }
 
     function openEditMatchModal(id){ const m=matches[id]||{},l=live[id]||{}; if(!canManageMatch(m))return; editingMatchId=id; document.getElementById('emTeamA').value=m.teamA||''; document.getElementById('emTeamB').value=m.teamB||''; document.getElementById('emOvers').value=m.totalOvers||1; document.getElementById('emStatus').value=(m.status||'live').toLowerCase(); document.getElementById('emStriker').value=l.striker||''; document.getElementById('emNonStriker').value=l.nonStriker||''; document.getElementById('emBowler').value=l.bowler||''; openModal('editMatchModal'); }
-    function saveEditedMatch(){ if(!editingMatchId||!canManageMatch(matches[editingMatchId]))return; const tA=document.getElementById('emTeamA').value.trim()||'Team A',tB=document.getElementById('emTeamB').value.trim()||'Team B',ov=Math.max(1,parseInt(document.getElementById('emOvers').value,10)||1),st=document.getElementById('emStatus').value,up={}; up['matches/'+editingMatchId+'/teamA']=tA; up['matches/'+editingMatchId+'/teamB']=tB; up['matches/'+editingMatchId+'/totalOvers']=ov; up['matches/'+editingMatchId+'/status']=st; up['live/'+editingMatchId+'/striker']=document.getElementById('emStriker').value.trim()||'Player A'; up['live/'+editingMatchId+'/nonStriker']=document.getElementById('emNonStriker').value.trim()||'Player B'; up['live/'+editingMatchId+'/bowler']=document.getElementById('emBowler').value.trim()||'Bowler 1'; db.ref().update(up).then(()=>{if(srId===editingMatchId){sr.teamA=tA;sr.teamB=tB;sr.maxOvers=ov;sr.striker=up['live/'+editingMatchId+'/striker'];sr.nonStriker=up['live/'+editingMatchId+'/nonStriker'];sr.bowler=up['live/'+editingMatchId+'/bowler'];drawScorer();}closeModal('editMatchModal');alert('Match updated!');}); }
+    function saveEditedMatch(){ if(!editingMatchId||!canManageMatch(matches[editingMatchId]))return; const tA=document.getElementById('emTeamA').value.trim()||'Team A',tB=document.getElementById('emTeamB').value.trim()||'Team B',ov=Math.max(1,parseInt(document.getElementById('emOvers').value,10)||1),st=document.getElementById('emStatus').value,up={}; up['matches/'+editingMatchId+'/teamA']=tA; up['matches/'+editingMatchId+'/teamB']=tB; up['matches/'+editingMatchId+'/totalOvers']=ov; up['matches/'+editingMatchId+'/status']=st; up['live/'+editingMatchId+'/striker']=document.getElementById('emStriker').value.trim()||'Player A'; up['live/'+editingMatchId+'/nonStriker']=document.getElementById('emNonStriker').value.trim()||'Player B'; up['live/'+editingMatchId+'/bowler']=document.getElementById('emBowler').value.trim()||'Bowler 1'; db.ref().update(up).then(()=>{if(srId===editingMatchId){sr.teamA=tA;sr.teamB=tB;sr.maxOvers=ov;sr.striker=up['live/'+editingMatchId+'/striker'];sr.nonStriker=up['live/'+editingMatchId+'/nonStriker'];sr.bowler=up['live/'+editingMatchId+'/bowler'];ensurePlayerStats();drawScorer();}closeModal('editMatchModal');alert('Match updated!');}); }
     function openEditForCurrentScorer(){ if(srId&&!srPrivate)openEditMatchModal(srId); }
 
     function updateFeaturedStream(){ const ids=Object.keys(matches||{}).reverse(); featuredMatchId=ids.find(id=>(matches[id].streamId||matches[id].fbStreamUrl)&&(matches[id].status||'live').toLowerCase()==='live')||ids.find(id=>matches[id].streamId||matches[id].fbStreamUrl)||ids.find(id=>(matches[id].status||'live').toLowerCase()==='live')||null; const tEl=document.getElementById('featuredStreamTeams'),sEl=document.getElementById('featuredStreamScore'); if(!tEl||!sEl)return; if(featuredMatchId&&matches[featuredMatchId]){const m=matches[featuredMatchId],l=live[featuredMatchId]||{};tEl.textContent=(m.teamA||'Team A')+' vs '+(m.teamB||'Team B');sEl.textContent=`${l.runs||0}/${l.wickets||0} (${l.overs||0}.${l.balls||0}) →`;}else{tEl.textContent='Local Premier Match';sEl.textContent='Start Stream →';} }
@@ -1216,26 +892,149 @@
 
     function openScorecard(id){ const m=matches[id]||{},l=live[id]||{},info=getInningsScores(m,l); document.getElementById('scTitle').textContent=info.a+' vs '+info.b; document.getElementById('scBatTeam').textContent=(info.curBat||'TEAM').toUpperCase(); document.getElementById('scScore').textContent=`${l.runs||0}/${l.wickets||0}`; document.getElementById('scOvers').textContent=`${l.overs||0}.${l.balls||0} / ${m.totalOvers||10} Overs`; document.getElementById('scToss').textContent=m.tossText||''; document.getElementById('scChase').textContent=m.result||(l.innings===2&&l.target)?(m.result||`Target: ${l.target} • Need ${Math.max(0,l.target-(l.runs||0))} runs`):''; const innRows=[]; if(info.inn1Team)innRows.push(`<tr><td>1st Innings</td><td><strong>${info.inn1Team}</strong></td><td class="num">${info.inn1Score}</td><td class="num">${info.inn1Overs}</td></tr>`); innRows.push(`<tr><td>${(l.innings===2||info.inn1Team)?'2nd Innings':'1st Innings'}</td><td><strong>${info.curBat}</strong></td><td class="num">${info.curScore}</td><td class="num">${info.curOvers}</td></tr>`); document.getElementById('scInningsTable').innerHTML=innRows.join('');
       const teamBlocks=document.getElementById('scTeamBlocks'); teamBlocks.innerHTML=`<button class="btn-block brand" onclick="showTeamInnings('${id}','A')" type="button">${info.a}<br><small>${info.scoreA} ${info.oversA}</small></button><button class="btn-block mint" onclick="showTeamInnings('${id}','B')" type="button">${info.b}<br><small>${info.scoreB} ${info.oversB}</small></button>`;
-      document.getElementById('scTeamInningsDetail').innerHTML='<div class=empty-state>Team A/B block par tap karein. Is match ka detailed batting/bowling data tabhi show hoga jab scorer ne player-wise stats save kiye hon.</div>'; document.getElementById('scCrease').innerHTML=`<strong>Striker:</strong> ${l.striker||'Player A'}<br><strong>Non-Striker:</strong> ${l.nonStriker||'Player B'}<br><strong>Bowler:</strong> ${l.bowler||'Bowler 1'}`; document.getElementById('scBalls').innerHTML=(l.recent||[]).map(b=>`<span class="ball-chip ${b==='4'?'b4':b==='6'?'b6':(b==='W'||b==='OUT')?'bw':(b==='WD'||b==='NB')?'be':''}">${b}</span>`).join(''); const yId=ytId(m.streamId||''),ytWrap=document.getElementById('scYtWrap'),ytFrame=document.getElementById('scYtFrame'); if(yId){ytWrap.style.display='block';ytFrame.src='https://www.youtube.com/embed/'+yId;}else{ytWrap.style.display='none';ytFrame.src='';} const fbWrap=document.getElementById('scFbWrap'),fbFrame=document.getElementById('scFbFrame'); if(m.fbStreamUrl){fbWrap.style.display='block';fbFrame.src=fbEmbed(m.fbStreamUrl);}else{fbWrap.style.display='none';fbFrame.src='';} document.getElementById('scNoStream').style.display=(!yId&&!m.fbStreamUrl)?'block':'none'; const owner=canManageMatch(m),box=document.getElementById('scOwnerActions'); box.style.display=owner?'block':'none'; if(owner){document.getElementById('scScoreBtn').onclick=()=>{closeModal('scorecardModal');openScorer(id);};document.getElementById('scGoLiveBtn').onclick=()=>{closeModal('scorecardModal');openLiveCameraStudio(id);};document.getElementById('scEditBtn').onclick=()=>{closeModal('scorecardModal');openEditMatchModal(id);};document.getElementById('scOverlayBtn').onclick=()=>copyStr(OVERLAY_PREFIX+id,'TV Overlay URL copied!');document.getElementById('scDeleteBtn').onclick=()=>deleteMatchById(id);} openModal('scorecardModal'); }
+      document.getElementById('scTeamInningsDetail').innerHTML='<div class="empty-state">Team A/B block par tap karein batting, bowling aur fall of wickets dekhne ke liye.</div>'; document.getElementById('scCrease').innerHTML=`<strong>Striker:</strong> ${l.striker||'Player A'}<br><strong>Non-Striker:</strong> ${l.nonStriker||'Player B'}<br><strong>Bowler:</strong> ${l.bowler||'Bowler 1'}`; document.getElementById('scBalls').innerHTML=(l.recent||[]).map(b=>`<span class="ball-chip ${b==='4'?'b4':b==='6'?'b6':(b==='W'||b==='OUT')?'bw':(b==='WD'||b==='NB')?'be':''}">${b}</span>`).join(''); const yId=ytId(m.streamId||''),ytWrap=document.getElementById('scYtWrap'),ytFrame=document.getElementById('scYtFrame'); if(yId){ytWrap.style.display='block';ytFrame.src='https://www.youtube.com/embed/'+yId;}else{ytWrap.style.display='none';ytFrame.src='';} const fbWrap=document.getElementById('scFbWrap'),fbFrame=document.getElementById('scFbFrame'); if(m.fbStreamUrl){fbWrap.style.display='block';fbFrame.src=fbEmbed(m.fbStreamUrl);}else{fbWrap.style.display='none';fbFrame.src='';} document.getElementById('scNoStream').style.display=(!yId&&!m.fbStreamUrl)?'block':'none'; const owner=canManageMatch(m),box=document.getElementById('scOwnerActions'); box.style.display=owner?'block':'none'; if(owner){document.getElementById('scScoreBtn').onclick=()=>{closeModal('scorecardModal');openScorer(id);};document.getElementById('scGoLiveBtn').onclick=()=>{closeModal('scorecardModal');openLiveCameraStudio(id);};document.getElementById('scEditBtn').onclick=()=>{closeModal('scorecardModal');openEditMatchModal(id);};document.getElementById('scOverlayBtn').onclick=()=>copyStr(OVERLAY_PREFIX+id,'TV Overlay URL copied!');document.getElementById('scDeleteBtn').onclick=()=>deleteMatchById(id);} openModal('scorecardModal'); }
 
-    function showTeamInnings(id,side){ const m=matches[id]||{},l=live[id]||{},team=side==='A'?(m.teamA||'Team A'):(m.teamB||'Team B'); const detail=document.getElementById('scTeamInningsDetail'); const inns=l.inningsDetails||m.inningsDetails||{}; const data=inns[team]||inns[side]||inns[side==='A'?'1':'2']||null; if(!data){detail.innerHTML=`<h3>${team} — Innings Scorecard</h3><div class=empty-state>Is purane match ke Firebase record me batsman-wise runs/balls aur bowler-wise runs/overs maujood nahi hain. Sirf team ka total score aur overs available hain; missing stats ko calculate karke dikhana possible nahi.</div>`;return;} const bat=data.batsmen||data.batting||[],bowl=data.bowlers||data.bowling||[]; detail.innerHTML=`<h3>${team} — ${data.runs||data.score||0}/${data.wickets||0} (${data.overs||0}.${data.balls||0})</h3><h4>Batting</h4><table class=tbl><thead><tr><th>Batsman</th><th class=num>Runs</th><th class=num>Balls</th><th class=num>4s</th><th class=num>6s</th></tr></thead><tbody>${bat.map(x=>`<tr><td>${x.name||x.batsman||'-'}</td><td class=num>${x.runs||0}</td><td class=num>${x.balls||0}</td><td class=num>${x.fours||0}</td><td class=num>${x.sixes||0}</td></tr>`).join('')}</tbody></table><h4>Bowling</h4><table class=tbl><thead><tr><th>Bowler</th><th class=num>Overs</th><th class=num>Runs</th><th class=num>Wickets</th></tr></thead><tbody>${bowl.map(x=>`<tr><td>${x.name||x.bowler||'-'}</td><td class=num>${x.overs||0}.${x.balls||0}</td><td class=num>${x.runs||0}</td><td class=num>${x.wickets||0}</td></tr>`).join('')}</tbody></table>`; }
+    function showTeamInnings(id,side){
+      const m=matches[id]||{},l=live[id]||{},team=side==='A'?(m.teamA||'Team A'):(m.teamB||'Team B');
+      const detail=document.getElementById('scTeamInningsDetail');
+      const inns=l.inningsDetails||m.inningsDetails||{};
+      const data=inns[team]||inns[side]||inns[side==='A'?'1':'2']||null;
+      if(!data){detail.innerHTML=`<h3>${team} — Innings Scorecard</h3><div class="empty-state">Is purane match ke Firebase record me batsman-wise runs/balls aur bowler-wise runs/overs maujood nahi hain. Naye matches me ye sab automatically save hoga.</div>`;return;}
+      const bat=data.batsmen||data.batting||[],bowl=data.bowlers||data.bowling||[],fow=data.fow||[];
+      const fowHtml=fow.length?fow.map(f=>`<span class="tag done" style="margin:2px;display:inline-block;">${f.wicket}-${f.runs} (${f.player}, ${f.over} ov)</span>`).join(' '):'<span style="font-size:11px;color:var(--muted);">No wickets fallen.</span>';
+      detail.innerHTML=`<h3 style="margin:6px 0;">${team} — ${data.runs||data.score||0}/${data.wickets||0} (${data.overs||0}.${data.balls||0})</h3>
+      <h4 style="margin:10px 0 4px;color:var(--brand);">Batting</h4>
+      <table class="tbl"><thead><tr><th>Batsman</th><th class="num">R</th><th class="num">B</th><th class="num">4s</th><th class="num">6s</th></tr></thead><tbody>${bat.length?bat.map(x=>`<tr><td>${x.name||'-'}${x.out?' <small style="color:var(--rose);">('+(x.dismissal||'out')+')</small>':' <small style="color:var(--mint);">*</small>'}</td><td class="num">${x.runs||0}</td><td class="num">${x.balls||0}</td><td class="num">${x.fours||0}</td><td class="num">${x.sixes||0}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted);">No batting data.</td></tr>'}</tbody></table>
+      <h4 style="margin:12px 0 4px;color:var(--sky);">Bowling</h4>
+      <table class="tbl"><thead><tr><th>Bowler</th><th class="num">O</th><th class="num">R</th><th class="num">W</th></tr></thead><tbody>${bowl.length?bowl.map(x=>`<tr><td>${x.name||'-'}</td><td class="num">${x.overs||0}.${x.balls||0}</td><td class="num">${x.runs||0}</td><td class="num">${x.wickets||0}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--muted);">No bowling data.</td></tr>'}</tbody></table>
+      <h4 style="margin:12px 0 4px;color:var(--gold);">Fall of Wickets</h4>
+      <div style="padding:6px 0;">${fowHtml}</div>`;
+    }
 
-    function openScorer(id){ if(!user){alert('Google Sign-In karein.');return switchView('account');} const m=matches[id]||{}; if(!canManageMatch(m))return alert('Sirf match organizer hi score kar sakta hai.'); const l=live[id]||{}; srId=id;srPrivate=false;srHist=[]; sr={teamA:m.teamA||'Team A',teamB:m.teamB||'Team B',battingTeam:l.battingTeam||m.teamA||'Team A',maxOvers:m.totalOvers||1,runs:l.runs||0,wickets:l.wickets||0,overs:l.overs||0,balls:l.balls||0,innings:l.innings||1,target:l.target||null,innings1:l.innings1||null,striker:l.striker||'Player A',nonStriker:l.nonStriker||'Player B',bowler:l.bowler||'Bowler 1',recent:Array.isArray(l.recent)?l.recent.slice():[]}; drawScorer(); document.getElementById('scorerFull').classList.add('open'); }
-    function startQuickMatch(){ const a=document.getElementById('qTeamA').value.trim()||'Team A',b=document.getElementById('qTeamB').value.trim()||'Team B',w=document.getElementById('qTossW').value,d=document.getElementById('qTossD').value,bat=((w==='Team A'&&d==='bowl')||(w==='Team B'&&d==='bat'))?b:a; srId='quick';srPrivate=true;srHist=[]; sr={teamA:a,teamB:b,battingTeam:bat,maxOvers:parseInt(document.getElementById('qOvers').value,10)||1,runs:0,wickets:0,overs:0,balls:0,innings:1,target:null,innings1:null,striker:document.getElementById('qStriker').value.trim()||'Player A',nonStriker:document.getElementById('qNonStriker').value.trim()||'Player B',bowler:document.getElementById('qBowler').value.trim()||'Bowler 1',recent:[]}; closeModal('quickMatchModal'); drawScorer(); document.getElementById('scorerFull').classList.add('open'); }
+    function openScorer(id){
+      if(!user){alert('Google Sign-In karein.');return switchView('account');}
+      const m=matches[id]||{};
+      if(!canManageMatch(m))return alert('Sirf match organizer hi score kar sakta hai.');
+      const l=live[id]||{};
+      srId=id;srPrivate=false;loadUndoHistory(id);
+      sr={
+        teamA:m.teamA||'Team A',teamB:m.teamB||'Team B',battingTeam:l.battingTeam||m.teamA||'Team A',
+        maxOvers:Number(m.totalOvers)||1,runs:l.runs||0,wickets:l.wickets||0,overs:l.overs||0,balls:l.balls||0,
+        innings:l.innings||1,target:l.target||null,innings1:l.innings1||null,
+        inningsDetails:l.inningsDetails?JSON.parse(JSON.stringify(l.inningsDetails)):{},
+        striker:l.striker||'Player A',nonStriker:l.nonStriker||'Player B',bowler:l.bowler||'Bowler 1',
+        recent:Array.isArray(l.recent)?l.recent.slice():[],
+        batterStats:l.batterStats?JSON.parse(JSON.stringify(l.batterStats)):{},
+        bowlerStats:l.bowlerStats?JSON.parse(JSON.stringify(l.bowlerStats)):{},
+        fow:Array.isArray(l.fow)?l.fow.slice():[]
+      };
+      ensurePlayerStats();drawScorer();document.getElementById('scorerFull').classList.add('open');
+    }
+    function startQuickMatch(){
+      const a=document.getElementById('qTeamA').value.trim()||'Team A',b=document.getElementById('qTeamB').value.trim()||'Team B',w=document.getElementById('qTossW').value,d=document.getElementById('qTossD').value,bat=((w==='Team A'&&d==='bowl')||(w==='Team B'&&d==='bat'))?b:a;
+      srId='quick';srPrivate=true;srHist=[];
+      sr={
+        teamA:a,teamB:b,battingTeam:bat,maxOvers:parseInt(document.getElementById('qOvers').value,10)||1,
+        runs:0,wickets:0,overs:0,balls:0,innings:1,target:null,innings1:null,inningsDetails:{},
+        striker:document.getElementById('qStriker').value.trim()||'Player A',
+        nonStriker:document.getElementById('qNonStriker').value.trim()||'Player B',
+        bowler:document.getElementById('qBowler').value.trim()||'Bowler 1',
+        recent:[],batterStats:{},bowlerStats:{},fow:[]
+      };
+      ensurePlayerStats();closeModal('quickMatchModal');drawScorer();document.getElementById('scorerFull').classList.add('open');
+    }
     function closeScorerFull(){ document.getElementById('scorerFull').classList.remove('open'); }
     function drawScorer(){ document.getElementById('srTopTitle').textContent=srPrivate?'Quick Scorer':'Live Scorer'; document.getElementById('srTeam').textContent=sr.battingTeam+` • Inn ${sr.innings}`; document.getElementById('srRuns').textContent=sr.runs; document.getElementById('srWkts').textContent=sr.wickets; document.getElementById('srOv').textContent=`${sr.overs}.${sr.balls} / ${sr.maxOvers} Ov`; document.getElementById('srChase').textContent=(sr.innings===2&&sr.target)?`Target: ${sr.target} • Need ${Math.max(0,sr.target-sr.runs)}`:''; document.getElementById('srStriker').textContent=sr.striker; document.getElementById('srNonStriker').textContent=sr.nonStriker; document.getElementById('srBowler').textContent=sr.bowler; document.getElementById('srBalls').innerHTML=sr.recent.slice(-8).map(b=>`<span class="ball-chip ${b==='4'?'b4':b==='6'?'b6':(b.indexOf('W')!==-1||b.indexOf('RO')!==-1)?'bw':(b.indexOf('WD')!==-1||b.indexOf('NB')!==-1)?'be':''}">${b}</span>`).join(''); }
-    function pushScorer(){ drawScorer(); if(!srPrivate&&srId&&user){const p={battingTeam:sr.battingTeam,runs:sr.runs,wickets:sr.wickets,overs:sr.overs,balls:sr.balls,innings:sr.innings,target:sr.target,striker:sr.striker,nonStriker:sr.nonStriker,bowler:sr.bowler,recent:sr.recent.slice(-12)};if(sr.innings1)p.innings1=sr.innings1;db.ref('live/'+srId).update(p);} }
-    function scoreBall(r,lbl,legal){ srHist.push(JSON.parse(JSON.stringify(sr))); sr.runs+=r; sr.recent.push(lbl); if(legal){sr.balls++;if(sr.balls>=6){sr.balls=0;sr.overs++;}} if(r%2===1){const t=sr.striker;sr.striker=sr.nonStriker;sr.nonStriker=t;} pushScorer(); checkAutoInningsTransition(); }
+    function pushScorer(){
+      ensurePlayerStats();
+      sr.inningsDetails[sr.battingTeam] = buildCurrentInningsDetail();
+      drawScorer();
+      if(!srPrivate&&srId&&user){
+        const p={
+          battingTeam:sr.battingTeam,runs:sr.runs,wickets:sr.wickets,overs:sr.overs,balls:sr.balls,
+          innings:sr.innings,target:sr.target,striker:sr.striker,nonStriker:sr.nonStriker,bowler:sr.bowler,
+          recent:sr.recent.slice(-12),batterStats:sr.batterStats,bowlerStats:sr.bowlerStats,
+          fow:sr.fow,inningsDetails:sr.inningsDetails
+        };
+        if(sr.innings1)p.innings1=sr.innings1;
+        db.ref('live/'+srId).update(p);
+      }
+    }
+    function advanceBowlerAndOver(isLegal){
+      const bw=sr.bowlerStats[sr.bowler];
+      if(isLegal){
+        sr.balls++;bw.balls++;
+        if(bw.balls>=6){bw.balls=0;bw.overs++;}
+        if(sr.balls>=6){sr.balls=0;sr.overs++;const t=sr.striker;sr.striker=sr.nonStriker;sr.nonStriker=t;}
+      }
+    }
+    function scoreBall(r,lbl,legal){
+      saveUndoSnapshot();ensurePlayerStats();
+      const st=sr.batterStats[sr.striker],bw=sr.bowlerStats[sr.bowler];
+      sr.runs+=r;st.runs+=r;bw.runs+=r;
+      if(legal)st.balls++;
+      if(r===4)st.fours++;
+      if(r===6)st.sixes++;
+      sr.recent.push(lbl);
+      if(r%2===1){const t=sr.striker;sr.striker=sr.nonStriker;sr.nonStriker=t;}
+      advanceBowlerAndOver(legal);
+      pushScorer();checkAutoInningsTransition();
+    }
     function openExtraSheet(type){ const grid=document.getElementById('extraSheetGrid'),opts=type==='WD'?[1,2,3,4,5]:(type==='NB'?[0,1,2,3,4,6]:[1,2,3,4]); document.getElementById('extraSheetTitle').textContent=type+' — Kitne Runs?'; grid.innerHTML=opts.map(n=>`<button class="btn-s mint" style="padding:12px;" onclick="applyExtra('${type}',${n})" type="button">${type}+${n}</button>`).join(''); openModal('extraSheet'); }
-    function applyExtra(type,n){ srHist.push(JSON.parse(JSON.stringify(sr))); if(type==='WD'){sr.runs+=(1+n);sr.recent.push(`WD+${n}`);}else if(type==='NB'){sr.runs+=(1+n);sr.recent.push(`NB+${n}`);}else if(type==='BYE'){sr.runs+=n;sr.balls++;sr.recent.push(`B${n}`);if(sr.balls>=6){sr.balls=0;sr.overs++;}}else{sr.runs+=n;sr.balls++;sr.recent.push(`LB${n}`);if(sr.balls>=6){sr.balls=0;sr.overs++;}} closeSheet('extraSheet'); pushScorer(); checkAutoInningsTransition(); }
+    function applyExtra(type,n){
+      saveUndoSnapshot();ensurePlayerStats();
+      const st=sr.batterStats[sr.striker],bw=sr.bowlerStats[sr.bowler];
+      if(type==='WD'){sr.runs+=(1+n);bw.runs+=(1+n);sr.recent.push(`WD+${n}`);}
+      else if(type==='NB'){sr.runs+=(1+n);bw.runs+=(1+n);st.runs+=n;if(n===4)st.fours++;if(n===6)st.sixes++;sr.recent.push(`NB+${n}`);}
+      else if(type==='BYE'){sr.runs+=n;st.balls++;sr.recent.push(`B${n}`);advanceBowlerAndOver(true);}
+      else{sr.runs+=n;st.balls++;sr.recent.push(`LB${n}`);advanceBowlerAndOver(true);}
+      closeSheet('extraSheet');pushScorer();checkAutoInningsTransition();
+    }
     function openOutSheet(){ document.getElementById('outBatterChoice').innerHTML=`<option value="striker">${sr.striker} (Striker)</option><option value="nonStriker">${sr.nonStriker} (Non-Striker)</option>`; document.getElementById('outType').value='Caught / Bowled'; toggleRunOutFields(); renderChips('outSquadChips',getSquadByTeamName(sr.battingTeam),n=>{document.getElementById('outNewBatter').value=n;}); openModal('outSheet'); }
     function toggleRunOutFields(){ document.getElementById('runOutFields').style.display=(document.getElementById('outType').value==='Run Out')?'block':'none'; }
-    function confirmOut(){ srHist.push(JSON.parse(JSON.stringify(sr))); const type=document.getElementById('outType').value,who=document.getElementById('outBatterChoice').value,nb=(document.getElementById('outNewBatter').value||'').trim()||('Batter '+(sr.wickets+2)); sr.wickets++;sr.balls++; if(type==='Run Out'){const roR=parseInt(document.getElementById('roRuns').value,10)||0,roEnd=document.getElementById('roEnd').value;sr.runs+=roR;sr.recent.push(`RO+${roR}`);if(who==='striker')sr.striker=nb;else sr.nonStriker=nb;if(roEnd==='Non-Striker End'){const t=sr.striker;sr.striker=sr.nonStriker;sr.nonStriker=t;}}else{sr.recent.push('W');if(who==='striker')sr.striker=nb;else sr.nonStriker=nb;} if(sr.balls>=6){sr.balls=0;sr.overs++;} document.getElementById('outNewBatter').value=''; closeSheet('outSheet'); pushScorer(); checkAutoInningsTransition(); }
-    function undoScore(){ if(!srHist.length)return; sr=srHist.pop(); pushScorer(); }
-    function switchInningsOrEnd(){ if(sr.innings===1&&confirm('Switch to 2nd Innings?')){srHist.push(JSON.parse(JSON.stringify(sr)));sr.innings1={battingTeam:sr.battingTeam,runs:sr.runs,wickets:sr.wickets,overs:sr.overs,balls:sr.balls};sr.target=sr.runs+1;sr.innings=2;sr.battingTeam=(sr.battingTeam===sr.teamA)?sr.teamB:sr.teamA;sr.runs=0;sr.wickets=0;sr.overs=0;sr.balls=0;sr.recent=[];pushScorer();}else if(confirm('Mark match as Completed and save final result?')){saveMatchComplete();closeScorerFull();} }
+    function confirmOut(){
+      saveUndoSnapshot();ensurePlayerStats();
+      const type=document.getElementById('outType').value,who=document.getElementById('outBatterChoice').value,nb=(document.getElementById('outNewBatter').value||'').trim()||('Batter '+(sr.wickets+2));
+      const outName=(who==='striker')?sr.striker:sr.nonStriker;
+      sr.wickets++;
+      const stOut=sr.batterStats[outName];
+      if(stOut){stOut.out=true;stOut.dismissal=type;if(who==='striker')stOut.balls++;}
+      const bw=sr.bowlerStats[sr.bowler];
+      if(type==='Run Out'){
+        const roR=parseInt(document.getElementById('roRuns').value,10)||0,roEnd=document.getElementById('roEnd').value;
+        sr.runs+=roR;bw.runs+=roR;sr.recent.push(`RO+${roR}`);
+        sr.fow.push({wicket:sr.wickets,runs:sr.runs,over:`${sr.overs}.${sr.balls}`,player:outName,type:'Run Out'});
+        if(who==='striker')sr.striker=nb;else sr.nonStriker=nb;
+        if(roEnd==='Non-Striker End'){const t=sr.striker;sr.striker=sr.nonStriker;sr.nonStriker=t;}
+      }else{
+        bw.wickets++;sr.recent.push('W');
+        sr.fow.push({wicket:sr.wickets,runs:sr.runs,over:`${sr.overs}.${sr.balls}`,player:outName,type:type});
+        if(who==='striker')sr.striker=nb;else sr.nonStriker=nb;
+      }
+      advanceBowlerAndOver(true);
+      document.getElementById('outNewBatter').value='';
+      closeSheet('outSheet');pushScorer();checkAutoInningsTransition();
+    }
+    function undoScore(){
+      if(!srHist.length)return alert('Undo ke liye koi previous ball history nahi hai.');
+      sr=srHist.pop();
+      try{localStorage.setItem('kv_undo_'+srId,JSON.stringify(srHist));}catch(e){}
+      pushScorer();
+    }
+    function switchInningsOrEnd(){
+      if(sr.innings===1&&confirm('Switch to 2nd Innings?')){
+        saveUndoSnapshot();
+        sr.inningsDetails[sr.battingTeam]=buildCurrentInningsDetail();
+        sr.innings1={battingTeam:sr.battingTeam,runs:sr.runs,wickets:sr.wickets,overs:sr.overs,balls:sr.balls};
+        sr.target=sr.runs+1;sr.innings=2;sr.battingTeam=(sr.battingTeam===sr.teamA)?sr.teamB:sr.teamA;
+        sr.runs=0;sr.wickets=0;sr.overs=0;sr.balls=0;sr.recent=[];
+        sr.batterStats={};sr.bowlerStats={};sr.fow=[];
+        ensurePlayerStats();pushScorer();
+      }else if(confirm('Mark match as Completed and save final result?')){saveMatchComplete();closeScorerFull();}
+    }
 
     function drawTours(){ const box=document.getElementById('toursList'),sel=document.getElementById('mTour'),ids=Object.keys(tours||{}).reverse(); sel.innerHTML='<option value="individual">Individual Match</option>'+ids.map(id=>`<option value="${id}">${tours[id].name||'Tournament'}</option>`).join(''); box.innerHTML=ids.length?ids.map(id=>{const t=tours[id]||{};return`<article class="card"><div class="card-head"><span>${t.format||'TOURNAMENT'} • ${t.ball||'TENNIS'}</span><span class="tag done">${t.overs||10} OV</span></div><div style="font-size:16px;font-weight:900;margin-bottom:4px;">${t.name||'Tournament'}</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px;">📍 ${t.city||'Local Ground'}</div><button class="btn-s brand" onclick="openTourDetail('${id}')" type="button">Points &amp; Matches</button></article>`;}).join(''):'<div class="empty-state">No tournaments yet.</div>'; }
-    function openTourDetail(tId){ const t=tours[tId]||{}; document.getElementById('tdTitle').textContent=t.name||'Tournament'; document.getElementById('tdMeta').innerHTML=`<strong>${t.format||'Tournament'}</strong> • ${t.ball||'Tennis'} • ${t.overs||10} Overs`; const tM=Object.keys(matches).filter(id=>matches[id]&&matches[id].tournamentId===tId),pts={}; tM.forEach(id=>{const m=matches[id]||{},a=m.teamA,b=m.teamB;if(a&&!pts[a])pts[a]={m:0,w:0,l:0,p:0};if(b&&!pts[b])pts[b]={m:0,w:0,l:0,p:0};if((m.status||'').toLowerCase()==='completed'&&a&&b){pts[a].m++;pts[b].m++;if(m.winner===b){pts[b].w++;pts[b].p+=2;pts[a].l++;}else{pts[a].w++;pts[a].p+=2;pts[b].l++;}}}); const rows=Object.keys(pts).sort((x,y)=>pts[y].p-pts[x].p); document.getElementById('tdPointsBody').innerHTML=rows.length?rows.map(tm=>`<tr><td>${tm}</td><td class="num">${pts[tm].m}</td><td class="num">${pts[tm].w}</td><td class="num">${pts[tm].l}</td><td class="num" style="color:var(--mint);font-weight:800;">${pts[tm].p}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted);">No completed matches yet.</td></tr>'; document.getElementById('tdMatchesList').innerHTML=tM.length?tM.reverse().map(id=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><span><strong>${matches[id].teamA}</strong> vs <strong>${matches[id].teamB}</strong></span><button class="btn-s brand" onclick="closeModal('tourDetailModal');openScorecard('${id}')" type="button">Scorecard</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No matches yet.</div>'; openModal('tourDetailModal'); }
+    function openTourDetail(tId){ const t=tours[tId]||{}; document.getElementById('tdTitle').textContent=t.name||'Tournament'; document.getElementById('tdMeta').innerHTML=`<strong>${t.format||'Tournament'}</strong> • ${t.ball||'Tennis'} • ${t.overs||10} Overs`; const tM=Object.keys(matches).filter(id=>matches[id]&&matches[id].tournamentId===tId),pts={}; tM.forEach(id=>{const m=matches[id]||{},a=m.teamA,b=m.teamB;if(a&&!pts[a])pts[a]={m:0,w:0,l:0,p:0};if(b&&!pts[b])pts[b]={m:0,w:0,l:0,p:0};if((m.status||'').toLowerCase()==='completed'&&a&&b){pts[a].m++;pts[b].m++;if(m.winner===b){pts[b].w++;pts[b].p+=2;pts[a].l++;}else if(m.winner==='TIE'){pts[a].p+=1;pts[b].p+=1;}else{pts[a].w++;pts[a].p+=2;pts[b].l++;}}}); const rows=Object.keys(pts).sort((x,y)=>pts[y].p-pts[x].p); document.getElementById('tdPointsBody').innerHTML=rows.length?rows.map(tm=>`<tr><td>${tm}</td><td class="num">${pts[tm].m}</td><td class="num">${pts[tm].w}</td><td class="num">${pts[tm].l}</td><td class="num" style="color:var(--mint);font-weight:800;">${pts[tm].p}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted);">No completed matches yet.</td></tr>'; document.getElementById('tdMatchesList').innerHTML=tM.length?tM.reverse().map(id=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><span><strong>${matches[id].teamA}</strong> vs <strong>${matches[id].teamB}</strong></span><button class="btn-s brand" onclick="closeModal('tourDetailModal');openScorecard('${id}')" type="button">Scorecard</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No matches yet.</div>'; openModal('tourDetailModal'); }
     function saveTournament(){ if(!user)return; const name=document.getElementById('tName').value.trim(); if(!name)return alert('Enter tournament name.'); db.ref('tournaments').push({name,city:document.getElementById('tCity').value.trim(),format:document.getElementById('tFormat').value,ball:document.getElementById('tBall').value,overs:parseInt(document.getElementById('tOvers').value,10)||10,createdBy:user.uid,createdAt:firebase.database.ServerValue.TIMESTAMP}).then(()=>{closeModal('addTourModal');alert('Tournament created!');}); }
     function saveOfficialMatch(){ if(!user)return; const tA=document.getElementById('mTeamA').value.trim()||'Team A',tB=document.getElementById('mTeamB').value.trim()||'Team B',w=document.getElementById('mTossW').value,d=document.getElementById('mTossD').value,tossText=`🪙 ${w==='Team B'?tB:tA} won the toss & elected to ${d==='bowl'?'bowl first':'bat first'}`,bat=((w==='Team A'&&d==='bowl')||(w==='Team B'&&d==='bat'))?tB:tA,ref=db.ref('matches').push(),id=ref.key,up={}; up['matches/'+id]={teamA:tA,teamB:tB,tossText,totalOvers:parseInt(document.getElementById('mOvers').value,10)||1,stage:document.getElementById('mStage').value,tournamentId:document.getElementById('mTour').value||'individual',streamId:ytId(document.getElementById('mYt').value),status:'live',createdBy:user.uid,createdAt:firebase.database.ServerValue.TIMESTAMP}; up['live/'+id]={battingTeam:bat,runs:0,wickets:0,overs:0,balls:0,innings:1,striker:document.getElementById('mStriker').value.trim()||'Player A',nonStriker:document.getElementById('mNonStriker').value.trim()||'Player B',bowler:document.getElementById('mBowler').value.trim()||'Bowler 1',recent:[]}; db.ref().update(up).then(()=>{closeModal('addMatchModal');openScorer(id);}); }
     function teamPlayersArr(t){ const raw=t&&t.players?t.players:[]; return(Array.isArray(raw)?raw:Object.keys(raw).map(k=>raw[k])).map(x=>(typeof x==='string'?x:(x&&x.name)||'').trim()).filter(Boolean); }
