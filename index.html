@@ -168,8 +168,16 @@
     .cam-stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,59,92,0.45); margin: 0 auto 10px; transition: aspect-ratio .2s ease; }
     .cam-stage.portrait { aspect-ratio: 9/16; max-width: 380px; }
     .cam-stage.cam-fullscreen { position:fixed; inset:0; z-index:9999; width:100vw; height:100dvh; max-width:none!important; aspect-ratio:auto!important; margin:0; border:0; border-radius:0; }
-    .cam-stage.cam-fullscreen video { width:100%; height:100%; object-fit:contain; }
-    .cam-stage .cam-orient-overlay { position:absolute; z-index:5; top:12px; right:12px; }
+    .cam-stage.cam-fullscreen video { width:100%; height:100%; object-fit:cover; object-position:center; }
+    .cam-stage .cam-orient-overlay { position:absolute; z-index:5; bottom:12px; left:50%; transform:translateX(-50%); top:auto; right:auto; }
+    .cam-stage .cam-control-dock { position:absolute; z-index:6; left:10px; right:10px; bottom:58px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .cam-stage .cam-control-dock .btn-s { box-shadow:0 4px 18px #0009; }
+    .cam-stage.cam-fullscreen { background:#000; }
+    .cam-stage.cam-fullscreen:not(.portrait) video { width:100vw; height:100dvh; object-fit:cover; }
+    .cam-stage.cam-fullscreen.portrait video { width:100vw; height:100dvh; object-fit:cover; }
+    #camStudioModal.cam-immersive .modal-top, #camStudioModal.cam-immersive .cam-settings { display:none!important; }
+    #camStudioModal.cam-immersive .modal-inner { padding:0!important; overflow:hidden!important; }
+    #camStudioModal.cam-immersive .cam-stage { position:fixed; inset:0; z-index:9999; width:100vw; height:100dvh; max-width:none!important; aspect-ratio:auto!important; margin:0; border:0; border-radius:0; }
     .cam-stage.cam-fullscreen.portrait { width:100vw; height:100dvh; }
     .cam-stage.cam-fullscreen:not(.portrait) { width:100vw; height:100dvh; }
     .cam-stage video { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; background:#000; }
@@ -437,20 +445,16 @@
       <label class="field-lbl">Select Match</label><select id="camMatchSelect" class="sel" onchange="syncCamHud()"></select>
       <div class="cam-stage" id="camStage">
         <video id="camVideo" autoplay playsinline muted></video>
-        <button class="btn-s sky cam-orient-overlay" onclick="toggleCamOrientation()" type="button" id="camOrientBtn">▯ Landscape</button>
         <div class="cam-live-pill" id="camLiveBadge" style="display:none;">● CAMERA PREVIEW</div><div class="cam-result" id="camAspectBadge">16:9 Preview</div>
+        <div class="cam-stage-top-controls" style="position:absolute;z-index:6;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;"><button class="btn-s" onclick="camBack()" type="button">← Back</button><div style="display:flex;gap:6px;"><button class="btn-s sky" onclick="camMinimize()" type="button" id="camMinBtn">－ Minimize</button><button class="btn-s mint" onclick="camMaximize()" type="button" id="camMaxBtn">⛶ Full Screen</button></div></div>
+        <div class="cam-control-dock"><button class="btn-s mint" onclick="startCameraFeed()" type="button">🎥 Camera</button><button class="btn-s gold" onclick="flipCameraFacing()" type="button">🔄 Flip</button><button class="btn-s rose" id="camRecBtn" onclick="toggleCamRecord()" type="button">⏺ Record</button></div>
+        <button class="btn-s sky cam-orient-overlay" onclick="toggleCamOrientation()" type="button" id="camOrientBtn">▯ Portrait / Landscape</button>
         <div class="cam-hud">
           <div><strong id="camHudTeam" style="color:var(--brand);font-size:12px;">TEAM A</strong><div style="font-size:18px;font-weight:900;"><span id="camHudScore">0/0</span> <small id="camHudOv" style="color:var(--mint);font-size:12px;">(0.0 Ov)</small></div></div>
           <div style="text-align:right;font-size:11px;"><div id="camHudBat" style="color:var(--gold);font-weight:700;">Player A*</div><div id="camHudBowl" style="color:var(--muted);">Bowler 1</div></div>
         </div>
       </div>
-      <div class="actions" style="justify-content:center;margin-bottom:10px;">
-        <button class="btn-s mint" onclick="startCameraFeed()" type="button">🎥 Start Camera</button>
-        
-        <button class="btn-s gold" onclick="flipCameraFacing()" type="button">🔄 Flip Cam</button>
-        <button class="btn-s rose" id="camRecBtn" onclick="toggleCamRecord()" type="button">⏺ Record</button>
-      </div>
-      <div class="card">
+      <div class="card cam-settings">
         <div class="card-head"><span>CONNECT YOUTUBE / FACEBOOK EMBED &amp; OVERLAY</span></div>
         <label class="field-lbl">YouTube Live URL / ID</label><input id="camYtInput" class="inp" placeholder="https://youtube.com/live/..." />
         <label class="field-lbl">Facebook Live URL</label><input id="camFbInput" class="inp" placeholder="https://www.facebook.com/..." />
@@ -655,8 +659,11 @@
     function syncCamHud(){ const id=document.getElementById('camMatchSelect').value,m=matches[id]||{},l=live[id]||{}; document.getElementById('camHudTeam').textContent=(l.battingTeam||m.teamA||'TEAM').toUpperCase(); document.getElementById('camHudScore').textContent=`${l.runs||0}/${l.wickets||0}`; document.getElementById('camHudOv').textContent=`(${l.overs||0}.${l.balls||0} Ov)`; document.getElementById('camHudBat').textContent=(l.striker||'Player A')+'*'; document.getElementById('camHudBowl').textContent='🎳 '+(l.bowler||'Bowler 1'); document.getElementById('camYtInput').value=m.streamId||''; document.getElementById('camFbInput').value=m.fbStreamUrl||''; }
     function startCameraFeed(){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Camera unsupported.'); stopCameraFeed(); navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true}).then(stream=>{camStream=stream;const v=document.getElementById('camVideo');v.srcObject=stream;v.onloadedmetadata=()=>{const portrait=v.videoHeight>v.videoWidth;camPortrait=portrait;document.getElementById('camStage').classList.toggle('portrait',portrait);document.getElementById('camOrientBtn').textContent=portrait?'▭ Landscape':'▯ Portrait';document.getElementById('camAspectBadge').textContent=portrait?'9:16 Portrait Preview':'16:9 Landscape Preview';};document.getElementById('camLiveBadge').style.display='block';}).catch(e=>alert('Camera error: '+e.message)); }
     function stopCameraFeed(){ if(camRecorder&&camRecorder.state!=='inactive'){try{camRecorder.stop();}catch(e){}} if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;} document.getElementById('camLiveBadge').style.display='none'; }
-    function closeCamStudio(){ stopCameraFeed(); exitCamFullscreen(); closeModal('camStudioModal'); }
-    async function toggleCamOrientation(){ const stage=document.getElementById('camStage'); camPortrait=!camPortrait; stage.classList.toggle('portrait',camPortrait); stage.classList.add('cam-fullscreen'); document.getElementById('camOrientBtn').textContent=camPortrait?'▭ Landscape':'▯ Portrait'; document.getElementById('camAspectBadge').textContent=camPortrait?'9:16 Portrait Preview':'16:9 Landscape Preview'; try{if(!document.fullscreenElement)await stage.requestFullscreen(); if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){/* browser/Android may deny orientation lock; stage still fills display */} }
+    function closeCamStudio(){ stopCameraFeed(); exitCamFullscreen(); document.getElementById('camStudioModal').classList.remove('cam-immersive'); closeModal('camStudioModal'); }
+    function camBack(){ if(document.getElementById('camStage').classList.contains('cam-fullscreen'))camMinimize();else closeCamStudio(); }
+    function camMinimize(){ const st=document.getElementById('camStage');st.classList.remove('cam-fullscreen');document.getElementById('camStudioModal').classList.remove('cam-immersive');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock(); }
+    async function camMaximize(){ const st=document.getElementById('camStage');st.classList.add('cam-fullscreen');document.getElementById('camStudioModal').classList.add('cam-immersive');try{if(!document.fullscreenElement)await st.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){/* fullscreen UI fallback still fills viewport */} }
+    async function toggleCamOrientation(){ const stage=document.getElementById('camStage'); camPortrait=!camPortrait; stage.classList.toggle('portrait',camPortrait); document.getElementById('camOrientBtn').textContent=camPortrait?'▭ Landscape':'▯ Portrait'; document.getElementById('camAspectBadge').textContent=camPortrait?'9:16 Portrait Preview':'16:9 Landscape Preview'; try{if(document.fullscreenElement&&screen.orientation&&screen.orientation.lock)await screen.orientation.lock(camPortrait?'portrait':'landscape');}catch(e){/* browser/Android may deny orientation lock; stage still fills display */} }
     function exitCamFullscreen(){const st=document.getElementById('camStage');st.classList.remove('cam-fullscreen');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();} 
     function flipCameraFacing(){ camFacing=(camFacing==='environment')?'user':'environment'; startCameraFeed(); }
     function toggleCamRecord(){ const btn=document.getElementById('camRecBtn'); if(!camStream)return alert('Start camera first.'); if(!camRecorder||camRecorder.state==='inactive'){camChunks=[];try{camRecorder=new MediaRecorder(camStream);}catch(e){return alert('Record unsupported.');}camRecorder.ondataavailable=e=>{if(e.data.size)camChunks.push(e.data);};camRecorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(camChunks,{type:'video/webm'}));a.download='KrikVerse-Live.webm';a.click();};camRecorder.start();btn.textContent='⏹ Stop Rec';}else{camRecorder.stop();btn.textContent='⏺ Record';} }
